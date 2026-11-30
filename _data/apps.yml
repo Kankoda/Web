@@ -3,7 +3,9 @@
   eyebrow: Custom Keyboard
   header: /assets/apps/keyboardkit/header.jpg
   icon: /assets/apps/keyboardkit/icon.png
-  split-image: /assets/apps/keyboardkit/split-device.png
+  split-image: /assets/apps/keyboardkit/iphone.png
+  split-image-show: bottom
+  split-image-show-ratio: 50
   tilt-image: /assets/apps/keyboardkit/device-tilted.png
   text: KeyboardKit is custom keyboard app for iPhone and iPad, that lets you replace the system keyboard with a custom keyboard that is truly yours.
   url: https://keyboardkit.com/app
@@ -14,7 +16,9 @@
   eyebrow: Digital Wallet
   header: /assets/apps/wally/header.jpg
   icon: /assets/apps/wally/icon.png
-  split-image: /assets/apps/wally/split-device.png
+  split-image: /assets/apps/wally/iphone.png
+  split-image-show: top
+  split-image-show-ratio: 50
   tilt-image: /assets/apps/wally/device-tilted.png
   text: Wally is a digital wallet for iPhone and iPad. Add your cards, receipts, etc. to Wally to keep them safe, available, and synced to iCloud  at all times.
   url:  https://wally.app
@@ -22,10 +26,12 @@
 
 - name: Emoji Picker
   featured: 1
-  eyebrow: Custom Emoji Picker
+  eyebrow: Productivity
   header: /assets/apps/emojipicker/header.jpg
   icon: /assets/apps/emojipicker/icon.png
-  split-image: /assets/apps/emojipicker/split-device.png
+  split-image: /assets/apps/emojipicker/iphone.png
+  split-image-show: top
+  split-image-show-ratio: 50
   tilt-image: /assets/apps/emojipicker/device-tilted.png
   text: EmojiPicker lets you pick emojis from more places on your iPhone, iPad and Mac, create new, custom emoji categories, and much more.
   url: /apps/emojipicker
@@ -33,10 +39,12 @@
 
 - name: Cineasterna
   featured: 1
-  eyebrow: Watch Movies For Free
+  eyebrow: Streaming
   header: /assets/apps/cineasterna/header.jpg
   icon: /assets/apps/cineasterna/icon.png
-  split-image: /assets/apps/cineasterna/split-device.png
+  split-image: /assets/apps/cineasterna/iphone.png
+  split-image-show: top
+  split-image-show-ratio: 50
   tilt-image: /assets/apps/cineasterna/device-tilted.png
   text: Cineasterna lets you watch movies for free on your iPhone, iPad, Mac, or Apple TV. Just sign up with your public library card and start watching.
   url:  https://cineasterna.com/en
@@ -44,10 +52,12 @@
 
 - name: One Touch Paste
   featured: 0
-  eyebrow: Clipboard Keyboard
+  eyebrow: Custom Keyboard
   header: /assets/apps/otp/header.jpg
   icon: /assets/apps/otp/icon.png
-  split-image: /assets/apps/otp/split-device.png
+  split-image: /assets/apps/otp/iphone.png
+  split-image-show: bottom
+  split-image-show-ratio: 50
   tilt-image: /assets/apps/otp/device-tilted.png
   text: One Touch Paste lets you create text clips and snippets and sync them across all your devices, using your personal and private iCloud account storage.
   url: /apps/onetouchpaste
@@ -58,30 +68,36 @@
   eyebrow: Educational Games
   header: /assets/apps/appamini/header.jpg
   icon: /assets/apps/appamini/icon-abc.png
-  split-image: /assets/apps/appamini/split-device.png
+  split-image: /assets/apps/appamini/iphone.png
+  split-image-show: top
+  split-image-show-ratio: 50
   tilt-image: /assets/apps/appamini/device-tilted.png
   text: Appamini creates educational games for curious kids. The company was acquired by Kankoda after the release of Appamini ABC and Appamini 123.
   url:  https://appamini.com
   url_appstore: https://itunes.apple.com/app/appamini-abc/id581402736
 
-- name: Lunchrrrrr
+- name: Lunchr
   featured: 0
   eyebrow: Find Nearby Food
-  header: /assets/apps/lunchrrrrr/header.jpg
-  icon: /assets/apps/lunchrrrrr/icon.png
-  split-image: /assets/apps/lunchrrrrr/split-device.png
-  tilt-image: /assets/apps/lunchrrrrr/device-tilted.png
-  text: Lunchrrrrr lets you find great restaurants nearby. Just open the app and get the best places to grab lunch, dinner or a snack in the palm of your hands.
-  url: /apps/lunchrrrrr
-  url_appstore: https://apps.apple.com/se/app/lunchrrrrr/id1209779063
+  header: /assets/apps/lunchr/header.jpg
+  icon: /assets/apps/lunchr/icon.png
+  split-image: /assets/apps/lunchr/iphone.png
+  split-image-show: top
+  split-image-show-ratio: 50
+  tilt-image: /assets/apps/lunchr/device-tilted.png
+  text: Lunchr lets you find great restaurants nearby. Just open the app and get the best places to grab lunch, dinner or a snack.
+  url: /apps/lunchr
+  url_appstore: https://apps.apple.com/se/app/lunchr/id1209779063
 
 - name: Vinylsamlaren
   featured: 0
   eyebrow: Find Record Stores
   header: /assets/apps/vinylsamlaren/header.jpg
   icon: /assets/apps/vinylsamlaren/icon.png
-  split-image: /assets/apps/vinylsamlaren/split-device.png
+  split-image: /assets/apps/vinylsamlaren/iphone.png
+  split-image-show: bottom
+  split-image-show-ratio: 50
   tilt-image: /assets/apps/vinylsamlaren/device-tilted.png
-  text: Vinylsamlaren lets you find great record stores nearby, and lets you scan albums with your phone to get instant release information when you need it.
+  text: Vinylsamlaren lets you find great record stores nearby, and lets you scan albums bar codes to get instant release information when you need it.
   url:  /apps/vinylsamlaren
   url_appstore: https://itunes.apple.com/us/app/vinylsamlaren/id640253601

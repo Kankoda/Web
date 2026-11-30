@@ -31,9 +31,9 @@ layout: plain
         <h2>Screenshots</h2>
         <p>Below are some screenshots from the iPhone app.</p>
         {% assign screenshots = page.screenshots | split: "," %}
-        <div class="grid col{{screenshots | size}} images mobile carousel">
+        <div class="grid col{{screenshots | size}} mobile carousel">
             {% for image in screenshots %}
-            <img src="{{page.assets}}/screenshot-{{image}}.jpg" alt="{{app.name}} app screenshot" />
+            <img src="{{page.assets}}/screenshot-{{image}}.jpg" alt="{{app.name}}" class="rounded" />
             {% endfor %}
         </div>
     </article>
