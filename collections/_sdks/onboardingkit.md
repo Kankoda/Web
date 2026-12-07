@@ -5,7 +5,7 @@ image: /assets/sdks/onboardingkit/header.jpg
 
 redirect_from: /onboardingkit
 
-description: OnboardingKit lets you protect your apps and SDKs with commercial licenses on all major Apple platforms.
+description: OnboardingKit lets you create flexible onboarding experiences with Swift and SwiftUI on all major Apple platforms.
 
 about: OnboardingKit is easy to use and lets you get up and running in no time.
 

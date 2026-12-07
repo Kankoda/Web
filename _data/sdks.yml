@@ -7,7 +7,18 @@
   text: KeyboardKit is a Swift & SwiftUI SDK that lets you create iOS keyboard extensions that can replace the native keyboard on iPhone and iPad.
   url: https://keyboardkit.com
   url_github: https://github.com/KeyboardKit/KeyboardKit
-  url_gumroad: https://kankoda.gumroad.com/l/keyboardkit
+
+- name: Langlot
+  featured: 1
+  eyebrow: Autocomplete Engine
+  subtitle: World-Class Autocomplete & Autocorrections 
+  header: /assets/sdks/langlot/header.jpg
+  icon: /assets/sdks/langlot/icon.png
+  text: Langlot is an on-device autocomplete & autocorrection SDK for all major Apple platforms, as well as for Android.
+  url: /sdks/langlot
+  url_github: https://github.com/kankoda/langlot
+  url_gumroad: https://kankoda.gumroad.com/l/langlot
+  url_docs: https://kankoda.github.io/Langlot
 
 - name: LicenseKit
   featured: 1
@@ -22,7 +33,7 @@
   url_docs: https://kankoda.github.io/LicenseKit
 
 - name: OnboardingKit
-  featured: 1
+  featured: 0
   eyebrow: In-App Onboarding
   subtitle: Create great onboarding experiences 
   header: /assets/sdks/onboardingkit/header.jpg
@@ -32,10 +43,10 @@
   url: /sdks/onboardingkit
   url_github: https://github.com/kankoda/onboardingkit
   url_gumroad: https://kankoda.gumroad.com/l/onboardingkit
-  url_docs: https://kankoda.github.io/onboardingkit
+  url_docs: https://kankoda.github.io/OnboardingKit
 
 - name: MediaKit
-  featured: 1
+  featured: 0
   eyebrow: Streaming Media
   subtitle: Build powerful streaming media apps
   header: /assets/sdks/mediakit/header.jpg
@@ -48,7 +59,7 @@
   url_docs: https://kankoda.github.io/MediaKit
 
 - name: Vietnamese Input
-  featured: 1
+  featured: 0
   eyebrow: Vietnamese Text Input
   subtitle: Add Vietnamese text input support to your apps
   header: /assets/sdks/vietnameseinput/header.jpg

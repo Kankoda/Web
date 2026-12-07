@@ -92,9 +92,6 @@ collections:
   apps:
     output: true
     permalink: /apps/:name
-  emojikit-features:
-    output: true
-    permalink: /emojikit/features/:name
   posts:
     output: true
     permalink: /blog/:categories/:year/:month/:day/:title
@@ -148,13 +145,22 @@ defaults:
       layout: page-sidebar
   -
     scope:
+      path: collections/_sdks/langlot
+      type: sdks
+    values:
+      image: /assets/sdks/langlot/header.jpg
+      back-link:
+        title: Back to Langlot
+        url: /sdks/langlot
+  -
+    scope:
       path: collections/_sdks/licensekit
       type: sdks
     values:
       image: /assets/sdks/licensekit/header.jpg
       back-link:
         title: Back to LicenseKit
-        url: /sdks/licensekit#feature-table
+        url: /sdks/licensekit
   -
     scope:
       path: collections/_sdks/mediakit
@@ -163,7 +169,7 @@ defaults:
       image: /assets/sdks/mediakit/header.jpg
       back-link:
         title: Back to MediaKit
-        url: /sdks/mediakit#feature-table
+        url: /sdks/mediakit
   -
     scope:
       path: collections/_sdks/onboardingkit
@@ -171,7 +177,7 @@ defaults:
     values:
       back-link:
         title: Back to OnboardingKit
-        url: /sdks/onboardingkit#feature-table
+        url: /sdks/onboardingkit
   -
     scope:
       path: collections/_sdks/vietnameseinput
@@ -180,7 +186,7 @@ defaults:
       image: /assets/sdks/vietnameseinput/header.jpg
       back-link:
         title: Back to Vietnamese Input
-        url: /sdks/vietnameseinput#feature-table
+        url: /sdks/vietnameseinput
 
 exclude:
   - Gemfile

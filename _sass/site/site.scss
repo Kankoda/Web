@@ -164,3 +164,11 @@
     transform: rotate(8deg) skew(-6deg, -3deg) scale(0.96, 1.08);
   }
 }
+
+// Feature cards in a grid are wrapped in a `.scale` link, which the grid
+// stretches to the row height. Let the card fill its link, so that the hover
+// shadow matches the card, and all cards in a row get the same height.
+.grid > a.scale > div.glass {
+  height: 100%;
+  box-sizing: border-box;
+}

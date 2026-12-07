@@ -25,7 +25,7 @@
   url_appstore: https://itunes.apple.com/app/wally/id516398915
 
 - name: Emoji Picker
-  featured: 1
+  featured: 0
   eyebrow: Productivity
   header: /assets/apps/emojipicker/header.jpg
   icon: /assets/apps/emojipicker/icon.png
@@ -64,7 +64,7 @@
   url_appstore: https://apps.apple.com/se/app/one-touch-paste/id6478205851
 
 - name: Appamini
-  featured: 1
+  featured: 0
   eyebrow: Educational Games
   header: /assets/apps/appamini/header.jpg
   icon: /assets/apps/appamini/icon-abc.png

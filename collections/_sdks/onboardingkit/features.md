@@ -1,43 +1,58 @@
 ---
 title: Features
 
-description: OnboardingKit provides pre-defined models and views, onboarding flows, and ways to .
+description: OnboardingKit provides onboarding types, flows, screen templates, and views that let you create great onboarding experiences with Swift and SwiftUI.
 ---
 
 {{ page.description }}
 
-## Models
+## Onboarding
 
-[MediaKit](/sdks/mediakit) provides pre-defined models that describe the media in your app, like movies, shows, and collections. The models are designed to map cleanly to any backend, so you can focus on your app instead of on boilerplate.
+[OnboardingKit](/sdks/onboardingkit) has an `Onboarding` type that determines *when* an onboarding should be presented. You can use it to present a sheet, a modal, a popover, a flow, or anything you want.
 
-The models are plain Swift types that work on all major Apple platforms, and can be extended with your own properties whenever your content needs more than the built-in ones.
+OnboardingKit keeps track of what the user has seen, so you don't have to. There are several onboarding types for different behaviors:
+
+* **Regular** onboardings are presented right away, and only once.
+* **Conditional** onboardings are presented when a condition returns true.
+* **Delayed** onboardings are presented after a certain number of attempts.
+* **Correct behavior** onboardings are presented until the user gets it right.
+* **Sequences** present the first onboarding in a list that should be presented.
+* **What's new** onboardings are only presented when there is something new to show.
+
+Each onboarding can be inspected and reset, which makes it easy to test your onboardings during development.
+
+## Flows
+
+[OnboardingKit](/sdks/onboardingkit) has flows that can present many pages. A page flow lets the user navigate pages manually, with swipes, arrow keys, and edge taps, and shows a page indicator below the pages.
+
+A slideshow automatically progresses through its pages, like a story. It shows a progress bar for each page, and lets the user tap to move back and forth, or long press to pause.
+
+Both flows can render any pages you want, use an observable page state to navigate between pages, and can show buttons at the bottom that adapt to the current page.
+
+## Screens
+
+[OnboardingKit](/sdks/onboardingkit) has screen templates for the most common onboarding scenarios, like welcome, what's new, promo, and cover screens. You can present them as standalone screens, or as pages in a flow.
+
+System screens are designed to fit into the Apple ecosystem, with a clean and informative design that feels like Apple's own screens. Stylized screens let you express a unique style and make a stunning first impression.
+
+## USPs
+
+[OnboardingKit](/sdks/onboardingkit) makes it easy to list the unique selling points that make your app great. Each USP can have a title, a text, and an icon, which can be an image or any custom view.
+
+A USP list animates its items in one after another when it appears, which is a great way to present your app's features in a welcome screen or onboarding flow.
+
+## What's New
+
+[OnboardingKit](/sdks/onboardingkit) can tell your users what's new in your app after an update. A what's new onboarding is only presented when there are new items to show, and keeps being presented until the user has seen them.
+
+The what's new screen template lists the new items in a clean, native design, and marks them as viewed when the user dismisses it.
 
 ## Views
 
-[MediaKit](/sdks/mediakit) provides pre-made SwiftUI views that render your media models on every platform. The views adapt to iOS, iPadOS, macOS, tvOS, and visionOS, so you get a native look and feel right out of the box.
+[OnboardingKit](/sdks/onboardingkit) has views that can be used to build your own onboarding screens. It also has popovers that can present hints and tips from any view, on every platform that supports popovers.
 
-Every view is composable and can be styled to match your brand, which means you can start with the defaults and gradually replace the parts that need a custom design.
+## Styling & Localization
 
-## Grids & Shelves
+Every [OnboardingKit](/sdks/onboardingkit) screen and view can be styled with view modifiers that apply a style to the environment. This means that you can style a parent view, and have the style apply to all views within it.
 
-[MediaKit](/sdks/mediakit) makes it easy to build content-rich screens with grids and horizontally scrolling shelves. These are the building blocks that streaming apps use to present large catalogs in a way that invites people to explore.
-
-Grids and shelves handle sizing, spacing, and focus behavior for you, and work with the same media models that the rest of the SDK uses.
-
-## Pagination
-
-[MediaKit](/sdks/mediakit) can lazy load large media catalogs as the user keeps scrolling. Instead of fetching everything up front, content is loaded page by page, which keeps your app fast and your memory footprint small.
-
-Pagination is built into the grids & shelves, so you only need to provide a way to fetch the next page of content.
-
-## Video Player
-
-[MediaKit](/sdks/mediakit) has a full video player that drops straight into your SwiftUI views. It handles playback, controls, and full screen presentation, so you can add video to your app with very little code.
-
-The player works on all major Apple platforms, and can be customized to fit the design and playback behavior that your app needs.
-
-## Video Tools
-
-[MediaKit](/sdks/mediakit) provides tools that go beyond plain playback. A video splash can play when the app launches, a synced progress store lets people resume where they left off, and Chromecast support is included as well.
-
-These tools are available in the higher tiers, and can be added to your app one at a time as your needs grow.
+All texts are localized string resources, which means that your onboarding experiences can use string catalogs, keyed resources, and markdown, and can be translated into any language your app supports.

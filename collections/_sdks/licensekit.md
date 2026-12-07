@@ -35,7 +35,7 @@ features:
     - icon: lucide:settings
       title: Service Composition
       url: /sdks/licensekit/licenses
-      text: Compose services into powerful combos.
+      text: Combine multiple services.
 ---
 
 {% assign tiers = site.data.tiers.licensekit %}

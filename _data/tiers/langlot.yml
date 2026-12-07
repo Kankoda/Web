@@ -1,0 +1,33 @@
+- name: Free
+  price_year: $0
+  price_month: $0
+  cta: Free Trial
+  url: https://kankoda.gumroad.com/l/langlot
+  features:
+    - English
+    - 1.000 Operations
+    - GitHub Support
+    - Standard Terms
+
+- name: Starter
+  badge: Popular
+  price_year: $250
+  price_month: $2500
+  cta: Free Trial
+  url: https://kankoda.gumroad.com/l/langlot
+  features:
+    - 5 Languages
+    - Unlimited Operations
+    - Email Support
+    - Standard Terms
+
+- name: Business
+  price_month: Custom
+  price_year: Custom
+  cta: Contact Us
+  url: mailto:info@kankoda.com?subject=Langlot%20Business%20Plan
+  features:
+    - All Languages
+    - On-Device License File
+    - Software Escrow
+    - Custom Terms
