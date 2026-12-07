@@ -64,7 +64,7 @@ footer:
   sections:
     - title: Site
       links:
-        - Home | index.html
+        - Home | /
         - About | /about
         - SDKs | /sdks
         - Apps | /apps
@@ -100,16 +100,7 @@ collections:
     permalink: /blog/:categories/:year/:month/:day/:title
   sdks:
     output: true
-    permalink: /sdks/:name
-  licensekit-pages:
-    output: true
-    permalink: /sdks/licensekit/:name
-  mediakit-pages:
-    output: true
-    permalink: /sdks/mediakit/:name
-  vietnameseinput-pages:
-    output: true
-    permalink: /sdks/vietnameseinput/:name
+    permalink: /sdks/:path
 
 baseurl: ""
 theme: minima
@@ -151,28 +142,42 @@ defaults:
       layout: sdk
   -
     scope:
-      type: licensekit-pages
+      path: collections/_sdks/*/*
+      type: sdks
+    values:
+      layout: page-sidebar
+  -
+    scope:
+      path: collections/_sdks/licensekit
+      type: sdks
     values:
       image: /assets/sdks/licensekit/header.jpg
-      layout: page-sidebar
       back-link:
         title: Back to LicenseKit
         url: /sdks/licensekit#feature-table
   -
     scope:
-      type: mediakit-pages
+      path: collections/_sdks/mediakit
+      type: sdks
     values:
       image: /assets/sdks/mediakit/header.jpg
-      layout: page-sidebar
       back-link:
         title: Back to MediaKit
         url: /sdks/mediakit#feature-table
   -
     scope:
-      type: vietnameseinput-pages
+      path: collections/_sdks/onboardingkit
+      type: sdks
+    values:
+      back-link:
+        title: Back to OnboardingKit
+        url: /sdks/onboardingkit#feature-table
+  -
+    scope:
+      path: collections/_sdks/vietnameseinput
+      type: sdks
     values:
       image: /assets/sdks/vietnameseinput/header.jpg
-      layout: page-sidebar
       back-link:
         title: Back to Vietnamese Input
         url: /sdks/vietnameseinput#feature-table

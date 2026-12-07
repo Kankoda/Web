@@ -8,9 +8,9 @@ description: LicenseKit can validate licenses from the binary, from an encrypted
 
 ## License Validation
 
-[Binary licenses, CSV files, and encrypted license files](/sdks/licensekit/features/licenses) are validated on-device. This means that you can validate them even when a device is offline, but updating them requires a software update.
+[Binary licenses, CSV files, and encrypted license files](/sdks/licensekit/licenses) are validated on-device. This means that you can validate them even when a device is offline, but updating them requires a software update.
 
-[3rd party licenses](/sdks/licensekit/features/licenses) are validated over a network call to the 3rd party license validation endpoint. This means that the software must be online and able to connect to the endpoint.
+[3rd party licenses](/sdks/licensekit/licenses) are validated over a network call to the 3rd party license validation endpoint. This means that the software must be online and able to connect to the endpoint.
 
 [LicenseKit](/sdks/licensekit) can validated licenses in many ways. A license can be validated to see if the expiration date is passed, if a license can be used with the current software, if a license unlocks certain features, and much more.
 

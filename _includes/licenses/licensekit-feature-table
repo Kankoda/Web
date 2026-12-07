@@ -2,28 +2,28 @@
   <div class="sections">
     {% include kankoda/licenses/feature-table-tiers tiers=include.tiers %}
     <div class="glass">
-      {% include kankoda/licenses/feature-table-row  title="Bundle Licenses"            columns="5,100,Unlimited"         url="licenses"   tooltip="Define licenses with code or in plain CSV files." %}
-      {% include kankoda/licenses/feature-table-row  title="Gumroad Integration"        columns="✔,✔,✔"                   url="licenses"   tooltip="Integrate with Gumroad." %}
+      {% include kankoda/licenses/feature-table-row  title="Bundle Licenses"            columns="5,100,Unlimited"         url="/sdks/licensekit/licenses"   tooltip="Define licenses with code or in plain CSV files." %}
+      {% include kankoda/licenses/feature-table-row  title="Gumroad Integration"        columns="✔,✔,✔"                   url="/sdks/licensekit/licenses"   tooltip="Integrate with Gumroad." %}
     </div>
     <div class="glass">
-      {% include kankoda/licenses/feature-table-row  title="API Integrations"         columns="-,✔,✔"    url="licenses"            tooltip="Validate licenses over the cloud." %}
-      {% include kankoda/licenses/feature-table-row  title="Encrypted License Files"  columns="-,✔,✔"    url="licenses"            tooltip="Distribute licenses as encrypted files." %}
-      {% include kankoda/licenses/feature-table-row  title="License Caching"          columns="-,✔,✔"    url="license-validation"  tooltip="Cache successful license validations." %}
-      {% include kankoda/licenses/feature-table-row  title="Service Compositions"     columns="-,✔,✔"    url="licenses"            tooltip="Combine multiple license services into a more complex one." %}
+      {% include kankoda/licenses/feature-table-row  title="API Integrations"         columns="-,✔,✔"    url="/sdks/licensekit/licenses"            tooltip="Validate licenses over the cloud." %}
+      {% include kankoda/licenses/feature-table-row  title="Encrypted License Files"  columns="-,✔,✔"    url="/sdks/licensekit/licenses"            tooltip="Distribute licenses as encrypted files." %}
+      {% include kankoda/licenses/feature-table-row  title="License Caching"          columns="-,✔,✔"    url="/sdks/licensekit/license-validation"  tooltip="Cache successful license validations." %}
+      {% include kankoda/licenses/feature-table-row  title="Service Compositions"     columns="-,✔,✔"    url="/sdks/licensekit/licenses"            tooltip="Combine multiple license services into a more complex one." %}
     </div>
     <div class="glass">
-      {% include kankoda/licenses/feature-table-row  title="On-Device Validation"     columns="-,-,✔"     url="license-validation"   tooltip="Business licenses are validated on-device, without network calls." %}
+      {% include kankoda/licenses/feature-table-row  title="On-Device Validation"     columns="-,-,✔"     url="/sdks/licensekit/license-validation"   tooltip="Business licenses are validated on-device, without network calls." %}
     </div>
     <div class="glass">
-      {% include kankoda/licenses/feature-table-row  title="Custom Billing"    columns="-,-,✔"    url="addons"  tooltip="Customize the billing, included products, etc." %}
-      {% include kankoda/licenses/feature-table-row  title="Custom SLA"        columns="-,-,✔"    url="addons"  tooltip="Customize the support level agreement." %}
-      {% include kankoda/licenses/feature-table-row  title="Custom Terms"      columns="-,-,✔"    url="addons"  tooltip="Customize the license terms." %}
-      {% include kankoda/licenses/feature-table-row  title="Software Escrow"   columns="-,-,✔"    url="addons"  tooltip="Software escrow provides critical business protection." %}
+      {% include kankoda/licenses/feature-table-row  title="Custom Billing"    columns="-,-,✔"    url="/sdks/licensekit/addons"  tooltip="Customize the billing, included products, etc." %}
+      {% include kankoda/licenses/feature-table-row  title="Custom SLA"        columns="-,-,✔"    url="/sdks/licensekit/addons"  tooltip="Customize the support level agreement." %}
+      {% include kankoda/licenses/feature-table-row  title="Custom Terms"      columns="-,-,✔"    url="/sdks/licensekit/addons"  tooltip="Customize the license terms." %}
+      {% include kankoda/licenses/feature-table-row  title="Software Escrow"   columns="-,-,✔"    url="/sdks/licensekit/addons"  tooltip="Software escrow provides critical business protection." %}
     </div>
     <div class="glass">
-      {% include kankoda/licenses/feature-table-row  title="Discord Server"    columns="-,Private,Private"                  url="support#communication"  tooltip="The Discord has public channels and private company channels." %}
-      {% include kankoda/licenses/feature-table-row  title="Support"           columns="GitHub,Email,Dedicated"             url="support"                tooltip="Upgrade your license to include email and dedicated support." %}
-      {% include kankoda/licenses/feature-table-row  title="Terms"             columns="Standard,Standard,Custom"           url="terms"   tooltip="Custom terms can accomodate to any business or legal requirements." %}
+      {% include kankoda/licenses/feature-table-row  title="Discord Server"    columns="-,Private,Private"                  url="/sdks/licensekit/support#communication"  tooltip="The Discord has public channels and private company channels." %}
+      {% include kankoda/licenses/feature-table-row  title="Support"           columns="GitHub,Email,Dedicated"             url="/sdks/licensekit/support"                tooltip="Upgrade your license to include email and dedicated support." %}
+      {% include kankoda/licenses/feature-table-row  title="Terms"             columns="Standard,Standard,Custom"           url="/sdks/licensekit/terms"   tooltip="Custom terms can accomodate to any business or legal requirements." %}
     </div>
   </div>
 </div>
