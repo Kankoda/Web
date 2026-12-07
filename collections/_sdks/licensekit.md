@@ -44,7 +44,7 @@ features:
   <a name="pricing"></a>
   <article class="wide wrapper slide-in">
     {% include kankoda/licenses/pricing-title name=page.title %}
-    {% include kankoda/licenses/tier-price-toggle %}
+    {% include kankoda/licenses/tier-price-toggle yearly-saving=16 %}
     {% include kankoda/licenses/tier-boxes tiers=tiers %}
     {% include kankoda/licenses/business-disclaimer %}
   </article>

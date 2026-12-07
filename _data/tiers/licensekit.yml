@@ -9,27 +9,16 @@
     - GitHub Support
     - Standard Terms
 
-- name: Silver
-  price_year: $1.500
-  price_month: $150
-  cta: Free Trial
-  url: https://kankoda.gumroad.com/l/licensekit
-  features:
-    - 25 Bundle Licenses
-    - Everything in Basic
-    - Email Support
-    - Standard Terms
-
-- name: Gold
+- name: Starter
   badge: Popular
-  price_year: $5.000
-  price_month: $500
+  price_year: $999
+  price_month: $99
   cta: Free Trial
   url: https://kankoda.gumroad.com/l/licensekit
   features:
-    - 1 000 Bundle Licenses
+    - 100 Bundle Licenses
     - All Features
-    - Priority Support
+    - Email Support
     - Standard Terms
 
 - name: Business
