@@ -48,7 +48,7 @@ description: Kankoda builds software for all Apple platforms.
     <hr />
     {% assign items = site.data.apps | where: "featured", 1 %}
     {% for item in items %}
-      {% include kankoda/split/split-item item=item %}
+      {% include kankoda/split/split-item item=item show-icon=true %}
     {% endfor %}
   </article>
 </section>
