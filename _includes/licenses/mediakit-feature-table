@@ -5,8 +5,8 @@
       {% include kankoda/licenses/feature-table-row  title="Models & Views"     columns="✔,✔,✔"   url="features"   tooltip="MediaKit provides pre-defined models and views, like movie models, grids, and shelves." %}
       {% include kankoda/licenses/feature-table-row  title="Video Player"       columns="✔,✔,✔"   url="features"   tooltip="MediaKit has a video player that can be used directly in SwiftUI." %}
       {% include kankoda/licenses/feature-table-row  title="Video Splash"       columns="-,✔,✔"   url="features"   tooltip="MediaKit has a video splash that can play when the app launches." %}
-      {% include kankoda/licenses/feature-table-row  title="Video Utilities"    columns="-,-,✔"   url="features"   tooltip="MediaKit has a video utilities, like a synced progress store." %}
-      {% include kankoda/licenses/feature-table-row  title="Chromecast Support" columns="-,-,✔"   url="features"   tooltip="MediaKit makes it easy to add support for Chromecast." %}
+      {% include kankoda/licenses/feature-table-row  title="Video Utilities"    columns="-,✔,✔"   url="features"   tooltip="MediaKit has a video utilities, like a synced progress store." %}
+      {% include kankoda/licenses/feature-table-row  title="Chromecast Support" columns="-,✔,✔"   url="features"   tooltip="MediaKit makes it easy to add support for Chromecast." %}
     </div>
     <div class="glass">
       {% include kankoda/licenses/feature-table-row  title="On-Device Validation"     columns="-,-,✔"   url="addons"   tooltip="Business licenses are validated on-device, without network calls." %}
