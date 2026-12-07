@@ -24,13 +24,7 @@
   <div>
     {% assign item_title = _item.title | default: _item.name %}
     {% if _show_icon and _item.icon %}
-    <div class="split-heading">
-      <img src="{{ _item.icon }}" class="split-icon app-icon" alt="" />
-      {% if _item.eyebrow %}
-      <p class="eyebrow">{{ _item.eyebrow }}</p>
-      {% endif %}
-      <h2 id="{{ item_title | slugify }}">{{ item_title }}</h2>
-    </div>
+    {% include kankoda/components/product-list-header icon=_item.icon eyebrow=_item.eyebrow title=item_title %}
     {% else %}
     {% if _item.eyebrow %}
     <p class="eyebrow">{{ _item.eyebrow }}</p>

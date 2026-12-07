@@ -5,11 +5,10 @@ layout: plain
 {% include data/app name=page.title %}
 
 <div class="hero glow">
-  <div>
-    <img src="{{app.icon}}" class="app-icon" />
-  </div>
-  <h1>{{app.name}}</h1>
-  <h2>{{app.eyebrow}}</h2>
+  {% include kankoda/components/product-hero-header icon=app.icon eyebrow=app.eyebrow title=app.name %}
+  {% if app.subtitle %}
+  <h2>{{app.subtitle}}</h2>
+  {% endif %}
   <p>{{app.text}}</p>
   <div>
     <a class="cta glass" href="#content">Learn More</a>
