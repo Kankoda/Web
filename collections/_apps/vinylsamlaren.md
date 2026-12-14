@@ -5,6 +5,8 @@ assets: /assets/apps/vinylsamlaren/
 image: /assets/apps/vinylsamlaren/header.jpg
 screenshots: "1,3,4,5"
 
+redirect_from: /vinylsamlaren
+
 description: Vinylsamlaren lets you find record stores nearby and scan albums for quick album information.
 
 about: Vinylsamlaren is available on iPhone and iPad, and is built for iOS 26 Liquid Glass.

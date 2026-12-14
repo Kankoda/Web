@@ -5,6 +5,8 @@ assets: /assets/apps/otp/
 image: /assets/apps/otp/header.jpg
 screenshots: "1,2,3"
 
+redirect_from: /otp
+
 description: One Touch Paste lets you easily create, manage and sync clips & text snippets, and paste them into any app from the One Touch Paste keyboard.
 
 about: One Touch Paste is available on iPhone and iPad, and is built for iOS 26 Liquid Glass.

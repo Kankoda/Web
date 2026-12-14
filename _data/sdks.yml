@@ -3,7 +3,7 @@
   eyebrow: Custom Keyboards
   header: /assets/sdks/keyboardkit/header.jpg
   icon: /assets/sdks/keyboardkit/icon.png
-  tilt-image: /assets/sdks/keyboardkit/device-tilted.png
+  main-image: /assets/sdks/keyboardkit/device-tilted.png
   text: KeyboardKit is a Swift & SwiftUI SDK that lets you create iOS keyboard extensions that can replace the native keyboard on iPhone and iPad.
   url: https://keyboardkit.com
   url_github: https://github.com/KeyboardKit/KeyboardKit

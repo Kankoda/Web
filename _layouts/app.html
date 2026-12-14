@@ -23,7 +23,19 @@ layout: plain
     <article class="wide wrapper slide-in">
         <h2>About {{app.name}}</h2>
         <p>{{ page.about }}</p>
-        <img src="{{app.tilt-image}}" class="device" />
+        {% assign main_image_show = app.main-image-show | default: "top" %}
+        {% assign main_image_show_ratio = app.main-image-show-ratio | default: 60 %}
+        {% if main_image_show == "all" %}
+        <img src="{{app.main-image}}" class="device" alt="{{app.name}}" />
+        {% else %}
+        <figure class="split-media device show-{{ main_image_show }}" style="--split-show-track: {{ main_image_show_ratio | divided_by: 100.0 }}fr">
+            <img src="{{app.main-image}}" alt="{{app.name}}" />
+            <hr aria-hidden="true" />
+        </figure>
+        {% endif %}
+    </article>
+    <article class="wide wrapper slide-in">
+        {{ content }}
     </article>
     {% if page.screenshots %}
     <article class="wide wrapper slide-in">
@@ -37,9 +49,6 @@ layout: plain
         </div>
     </article>
     {% endif %}
-    <article class="wide wrapper slide-in">
-        {{ content }}
-    </article>
 </section>
 
 {% if page.features %}

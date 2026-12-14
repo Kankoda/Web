@@ -6,6 +6,8 @@ assets: /assets/apps/lunchr/
 image: /assets/apps/lunchr/header.jpg
 screenshots: "1,2,3,4"
 
+redirect_from: /lunchr
+
 description: Lunchr makes it easy to find your next favorite restaurant nearby.
 
 about: Lunchr is available on iPhone, and iPad, and supports iOS 16+.

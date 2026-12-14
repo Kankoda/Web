@@ -5,6 +5,8 @@ assets: /assets/apps/emojipicker/
 image: /assets/apps/emojipicker/header.jpg
 screenshots: "1,2,3"
 
+redirect_from: /emojipicker
+
 description: Emoji Picker lets you pick emojis from more places on your iPhone, iPad and Mac.
 
 about: Emoji Picker is available on iPhone, iPad, and Mac, and is built for iOS 26 Liquid Glass.

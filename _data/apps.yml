@@ -1,51 +1,64 @@
 - name: KeyboardKit
   featured: 1
   eyebrow: Custom Keyboard
-  header: /assets/apps/keyboardkit/header.jpg
   icon: /assets/apps/keyboardkit/icon.png
+  header: /assets/apps/keyboardkit/header.jpg
   split-image: /assets/apps/keyboardkit/iphone.png
   split-image-show: bottom
   split-image-show-ratio: 50
-  tilt-image: /assets/apps/keyboardkit/device-tilted.png
+  main-image: /assets/apps/keyboardkit/device-tilted.png
   text: KeyboardKit is custom keyboard app for iPhone and iPad, that lets you replace the system keyboard with a custom keyboard that is truly yours.
   url: https://keyboardkit.com/app
   url_appstore: https://itunes.apple.com/app/keyboardkit/id1568444977
 
+- name: Kanalphabet
+  featured: 1
+  eyebrow: Language Tool
+  icon: /assets/apps/kanalphabet/icon.png
+  header: /assets/apps/kanalphabet/header.jpg
+  split-image: /assets/apps/kanalphabet/iphone.png
+  split-image-show: top
+  split-image-show-ratio: 50
+  main-image: /assets/apps/kanalphabet/iphone.png
+  text: Kanalphabet is an alphabet learner for iPhone, iPad, and macOS. Learn Hiragana, Katakana, Greek, and Cyrillic while reading in your own language.
+  url:  /apps/kanalphabet
+  url_appstore: https://itunes.apple.com/app/kanalphabet/id516398915
+
 - name: Wally
   featured: 1
   eyebrow: Digital Wallet
-  header: /assets/apps/wally/header.jpg
   icon: /assets/apps/wally/icon.png
+  header: /assets/apps/wally/header.jpg
   split-image: /assets/apps/wally/iphone.png
   split-image-show: top
   split-image-show-ratio: 50
-  tilt-image: /assets/apps/wally/device-tilted.png
+  main-image: /assets/apps/wally/device-tilted.png
   text: Wally is a digital wallet for iPhone and iPad. Add your cards, receipts, etc. to Wally to keep them safe, available, and synced to iCloud  at all times.
   url:  https://wally.app
   url_appstore: https://itunes.apple.com/app/wally/id516398915
 
 - name: Emoji Picker
   featured: 0
-  eyebrow: Productivity
-  header: /assets/apps/emojipicker/header.jpg
+  eyebrow: Utility
   icon: /assets/apps/emojipicker/icon.png
+  header: /assets/apps/emojipicker/header.jpg
   split-image: /assets/apps/emojipicker/iphone.png
   split-image-show: top
   split-image-show-ratio: 50
-  tilt-image: /assets/apps/emojipicker/device-tilted.png
+  main-image: /assets/apps/emojipicker/device-tilted.png
   text: EmojiPicker lets you pick emojis from more places on your iPhone, iPad and Mac, create new, custom emoji categories, and much more.
   url: /apps/emojipicker
   url_appstore: https://apps.apple.com/se/app/emoji-picker-pick-emojis/id6472487442
 
 - name: Cineasterna
-  featured: 1
-  eyebrow: Streaming
-  header: /assets/apps/cineasterna/header.jpg
+  featured: 0
+  eyebrow: Video Streaming
   icon: /assets/apps/cineasterna/icon.png
+  header: /assets/apps/cineasterna/header.jpg
   split-image: /assets/apps/cineasterna/iphone.png
   split-image-show: top
   split-image-show-ratio: 50
-  tilt-image: /assets/apps/cineasterna/device-tilted.png
+  main-image: /assets/apps/cineasterna/device-tilted.png
   text: Cineasterna lets you watch movies for free on your iPhone, iPad, Mac, or Apple TV. Just sign up with your public library card and start watching.
   url:  https://cineasterna.com/en
   url_appstore: https://itunes.apple.com/se/app/cineasterna-chromecast-app/id1446065399
@@ -53,51 +66,50 @@
 - name: One Touch Paste
   featured: 0
   eyebrow: Custom Keyboard
-  header: /assets/apps/otp/header.jpg
   icon: /assets/apps/otp/icon.png
+  header: /assets/apps/otp/header.jpg
   split-image: /assets/apps/otp/iphone.png
   split-image-show: bottom
   split-image-show-ratio: 50
-  tilt-image: /assets/apps/otp/device-tilted.png
+  main-image: /assets/apps/otp/device-tilted.png
   text: One Touch Paste lets you create text clips and snippets and sync them across all your devices, using your personal and private iCloud account storage.
   url: /apps/onetouchpaste
   url_appstore: https://apps.apple.com/se/app/one-touch-paste/id6478205851
 
 - name: Appamini
   featured: 0
-  eyebrow: Educational Games
-  header: /assets/apps/appamini/header.jpg
+  eyebrow: Children Games
   icon: /assets/apps/appamini/icon-abc.png
+  header: /assets/apps/appamini/header.jpg
   split-image: /assets/apps/appamini/iphone.png
   split-image-show: top
   split-image-show-ratio: 50
-  tilt-image: /assets/apps/appamini/device-tilted.png
   text: Appamini creates educational games for curious kids. The company was acquired by Kankoda after the release of Appamini ABC and Appamini 123.
   url:  https://appamini.com
   url_appstore: https://itunes.apple.com/app/appamini-abc/id581402736
 
 - name: Lunchr
   featured: 0
-  eyebrow: Find Nearby Food
-  header: /assets/apps/lunchr/header.jpg
+  eyebrow: Restaurant Locator
   icon: /assets/apps/lunchr/icon.png
+  header: /assets/apps/lunchr/header.jpg
   split-image: /assets/apps/lunchr/iphone.png
   split-image-show: top
   split-image-show-ratio: 50
-  tilt-image: /assets/apps/lunchr/device-tilted.png
+  main-image: /assets/apps/lunchr/device-tilted.png
   text: Lunchr lets you find great restaurants nearby. Just open the app and get the best places to grab lunch, dinner or a snack.
   url: /apps/lunchr
   url_appstore: https://apps.apple.com/se/app/lunchr/id1209779063
 
 - name: Vinylsamlaren
   featured: 0
-  eyebrow: Find Record Stores
-  header: /assets/apps/vinylsamlaren/header.jpg
+  eyebrow: Store Locator
   icon: /assets/apps/vinylsamlaren/icon.png
+  header: /assets/apps/vinylsamlaren/header.jpg
   split-image: /assets/apps/vinylsamlaren/iphone.png
   split-image-show: bottom
   split-image-show-ratio: 50
-  tilt-image: /assets/apps/vinylsamlaren/device-tilted.png
-  text: Vinylsamlaren lets you find great record stores nearby, and lets you scan albums bar codes to get instant release information when you need it.
+  main-image: /assets/apps/vinylsamlaren/device-tilted.png
+  text: Vinylsamlaren lets you find record stores, and lets you scan albums bar codes to get instant release information when you need it.
   url:  /apps/vinylsamlaren
   url_appstore: https://itunes.apple.com/us/app/vinylsamlaren/id640253601
