@@ -6,7 +6,7 @@
     </div>
     <div class="glass">
       {% include kankoda/licenses/feature-table-row  title="iOS"                    columns="✔,✔,✔"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on all major Apple platforms, and Android." %}
-      {% include kankoda/licenses/feature-table-row  title="Android"                columns="✔,✔,✔"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on all major Apple platforms, and Android." %}
+      {% include kankoda/licenses/feature-table-row  title="Android"                columns="🔜,🔜,🔜"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on all major Apple platforms, and Android." %}
     </div>
     <div class="glass">
       {% include kankoda/licenses/feature-table-row  title="Autocomplete"           columns="✔,✔,✔"         url="/sdks/langlot/features#autocomplete"          tooltip="Langlot suggests words as the user types." %}
