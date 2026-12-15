@@ -5,12 +5,16 @@
       {% include kankoda/licenses/feature-table-row  title="Languages"              columns="English,5,11"  url="/sdks/langlot/features#languages"             tooltip="Langlot supports many languages, with a separate model file for each." %}
     </div>
     <div class="glass">
+      {% include kankoda/licenses/feature-table-row  title="iOS"                    columns="✔,✔,✔"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on all major Apple platforms, and Android." %}
+      {% include kankoda/licenses/feature-table-row  title="Android"                columns="✔,✔,✔"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on all major Apple platforms, and Android." %}
+    </div>
+    <div class="glass">
       {% include kankoda/licenses/feature-table-row  title="Autocomplete"           columns="✔,✔,✔"         url="/sdks/langlot/features#autocomplete"          tooltip="Langlot suggests words as the user types." %}
       {% include kankoda/licenses/feature-table-row  title="Autocorrect"            columns="✔,✔,✔"         url="/sdks/langlot/features#autocorrection"        tooltip="Langlot corrects misspelled words as the user types." %}
       {% include kankoda/licenses/feature-table-row  title="Next-Word Predictions"  columns="✔,✔,✔"         url="/sdks/langlot/features#next-word-prediction"  tooltip="Langlot predicts the next word before the user starts typing it." %}
     </div>
     <div class="glass">
-      {% include kankoda/licenses/feature-table-row  title="On-Device Validation"     columns="-,-,✔"   url="/sdks/langlot/addons"   tooltip="Business licenses are validated on-device, without network calls." %}
+      {% include kankoda/licenses/feature-table-row  title="On-Device License"      columns="-,-,✔"   url="/sdks/langlot/addons"   tooltip="Business licenses are validated on-device, without network calls." %}
     </div>
     <div class="glass">
       {% include kankoda/licenses/feature-table-row  title="Custom Billing"    columns="-,-,✔"  url="/sdks/langlot/addons"  tooltip="Customize the billing, included products, etc." %}

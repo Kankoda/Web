@@ -5,25 +5,29 @@ image: /assets/sdks/langlot/header.jpg
 
 redirect_from: /langlot
 
-description: Langlot is an on-device autocomplete & autocorrection SDK for all major Apple platforms, as well as for Android.
+description: Langlot is an on-device prediction & autocorrection SDK for all major Apple platforms, as well as for Android.
 
 about: Langlot is easy to use and lets you get up and running in no time.
 
 features: 
-  columns: 3
+  columns: 4
   items:
     - icon: lucide:spell-check
-      title: Autocomplete & Autocorrect
+      title: Suggestions & Autocorrect
       url: /sdks/langlot/features#autocomplete
-      text: Suggest words and fix typos while typing.
+      text: Suggest words completions and fix typos while typing.
     - icon: lucide:sparkles
-      title: Predictions
+      title: Word Prediction
       url: /sdks/langlot/features#next-word-prediction
-      text: Predict the next word before it's typed.
+      text: Predict the next word in the blink of an eye.
     - icon: lucide:languages
-      title: 11 Languages
+      title: 20+ Languages
       url: /sdks/langlot/features#languages
       text: Support many languages, fully on-device.
+    - icon: lucide:tablet-smartphone
+      title: On-Device
+      url: /sdks/langlot/features#languages
+      text: Fully on-device, completely private.
 ---
 
 {% assign tiers = site.data.tiers.langlot %}

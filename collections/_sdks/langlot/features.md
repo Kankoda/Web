@@ -6,36 +6,55 @@ description: The Langlot engine provides autocomplete, autocorrection, and next 
 
 {{ page.description }}
 
+## Platforms
+
+[Langlot](/sdks/langlot) supports all major Apple platforms (iOS, macOS, tvOS, watchOS, visionOS), as well as Android. A single license gives you access to both platforms.
+
+
 ## Languages
 
 [Langlot](/sdks/langlot) currently supports the following languages, with more on the way:
 
-* English (US)
-
+* Croatian
 * Czech
+* Danish
+* Dutch
+* English
+* English (Australia)
+* English (Canada)
+* English (South Africa)
 * English (UK)
+* English (US)
+* Finnish
 * French
 * German
+* Hungarian
+* Icelandic
 * Italian
+* Latvian
+* Lithuanian
+* Norwegian (Bokmål)
 * Polish
 * Portuguese (Brazil)
 * Portuguese (Portugal)
+* Romanian
+* Slovak
+* Slovenian
 * Spanish
 * Swedish
 
 Each supported language has its own model file, and the engine can download files on-demand. This means that you only have to include the languages your app needs.
 
-## Autocomplete
 
-[Langlot](/sdks/langlot) suggests words as the user types, which helps them type faster and with fewer keystrokes. Suggestions are based on the text that the user has typed so far, and adapt to every new character.
+## Completions
 
-The engine runs entirely on-device. This means that suggestions are fast, work offline, and never send what the user types to a server.
+[Langlot](/sdks/langlot) suggests word completions as the user types, which helps them type faster and with fewer keystrokes. Suggestions are based on the text that the user has typed so far, and adapt to every new character.
 
-## Autocorrection
 
-[Langlot](/sdks/langlot) can detect and correct misspelled words as the user types. It can suggest the most likely correction for a word, which you can apply automatically or present as a suggestion that the user can pick.
+## Corrections
 
-Corrections are based on language-specific dictionaries, which means that they understand spelling, accents, and special characters of each language.
+[Langlot](/sdks/langlot) can detect and correct misspelled words as the user types. It can suggest the most likely correction for a word, and understands spelling, accents, and special characters of each language.
+
 
 ## Next Word Prediction
 

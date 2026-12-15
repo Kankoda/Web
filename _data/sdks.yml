@@ -11,10 +11,10 @@
 - name: Langlot
   featured: 1
   eyebrow: Autocomplete Engine
-  subtitle: World-Class Autocomplete & Autocorrections 
+  subtitle: World-Class Word Prediction & Autocorrection
   header: /assets/sdks/langlot/header.jpg
   icon: /assets/sdks/langlot/icon.png
-  text: Langlot is an on-device autocomplete & autocorrection SDK for all major Apple platforms, as well as for Android.
+  text: Langlot is an on-device prediction & autocorrection SDK for all major Apple platforms, as well as for Android.
   url: /sdks/langlot
   url_github: https://github.com/kankoda/langlot
   url_gumroad: https://kankoda.gumroad.com/l/langlot
