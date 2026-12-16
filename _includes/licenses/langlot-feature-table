@@ -5,8 +5,8 @@
       {% include kankoda/licenses/feature-table-row  title="Languages"              columns="English,All,All"  url="/sdks/langlot/features#languages"             tooltip="Langlot supports predictions and autocorrections in 20+ languages." %}
     </div>
     <div class="glass">
-      {% include kankoda/licenses/feature-table-row  title="iOS"                    columns="✔,✔,✔"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on all major Apple platforms, and Android." %}
-      {% include kankoda/licenses/feature-table-row  title="Android"                columns="🔜,🔜,🔜"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on all major Apple platforms, and Android." %}
+      {% include kankoda/licenses/feature-table-row  title="iOS"                    columns="✔,✔,✔"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on all major Apple platforms." %}
+      {% include kankoda/licenses/feature-table-row  title="Android"                columns="✔,✔,✔"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on Android." %}
     </div>
     <div class="glass">
       {% include kankoda/licenses/feature-table-row  title="Autocomplete"           columns="✔,✔,✔"         url="/sdks/langlot/features#autocomplete"          tooltip="Langlot suggests words as the user types." %}
