@@ -2,7 +2,7 @@
   <div class="sections">
     {% include kankoda/licenses/feature-table-tiers tiers=include.tiers %}
     <div class="glass">
-      {% include kankoda/licenses/feature-table-row  title="Languages"              columns="English,5,11"  url="/sdks/langlot/features#languages"             tooltip="Langlot supports many languages, with a separate model file for each." %}
+      {% include kankoda/licenses/feature-table-row  title="Languages"              columns="English,All,All"  url="/sdks/langlot/features#languages"             tooltip="Langlot supports predictions and autocorrections in 20+ languages." %}
     </div>
     <div class="glass">
       {% include kankoda/licenses/feature-table-row  title="iOS"                    columns="✔,✔,✔"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on all major Apple platforms, and Android." %}
