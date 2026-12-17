@@ -14,6 +14,9 @@ layout: plain
     <a class="cta glass" href="#content">Learn More</a>
     <a class="cta" href="{{sdk.url_github}}">GitHub</a>
   </div>
+  {% if sdk.platforms %}
+  {% include kankoda/components/platform-badges platforms=sdk.platforms size="medium" label="Available on" %}
+  {% endif %}
 </div>
 
 <a name="content"></a>

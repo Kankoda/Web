@@ -1,5 +1,6 @@
 - name: KeyboardKit
   featured: 1
+  platforms: [ios, android]
   eyebrow: Custom Keyboards
   header: /assets/sdks/keyboardkit/header.jpg
   icon: /assets/sdks/keyboardkit/icon.png
@@ -11,6 +12,7 @@
 
 - name: Langlot
   featured: 1
+  platforms: [ios, android]
   eyebrow: Language Engine
   subtitle: World-Class Word Prediction & Autocorrection
   header: /assets/sdks/langlot/header.jpg
@@ -24,6 +26,7 @@
 
 - name: LicenseKit
   featured: 1
+  platforms: [ios, android]
   eyebrow: Software Licensing
   subtitle: Protect your apps & SDKs with commercial licenses
   header: /assets/sdks/licensekit/header.jpg
@@ -37,6 +40,7 @@
 
 - name: OnboardingKit
   featured: 0
+  platforms: [ios]
   eyebrow: In-App Onboarding
   subtitle: Create great onboarding experiences 
   header: /assets/sdks/onboardingkit/header.jpg
@@ -51,6 +55,7 @@
 
 - name: MediaKit
   featured: 0
+  platforms: [ios]
   eyebrow: Streaming Media
   subtitle: Build powerful streaming media apps
   header: /assets/sdks/mediakit/header.jpg
@@ -65,6 +70,7 @@
 
 - name: Vietnamese Input
   featured: 0
+  platforms: [ios]
   eyebrow: Vietnamese Text Input
   subtitle: Add Vietnamese text input support to your apps
   header: /assets/sdks/vietnameseinput/header.jpg
