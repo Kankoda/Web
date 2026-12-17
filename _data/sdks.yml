@@ -10,7 +10,7 @@
 
 - name: Langlot
   featured: 1
-  eyebrow: Autocomplete Engine
+  eyebrow: Language Engine
   subtitle: World-Class Word Prediction & Autocorrection
   header: /assets/sdks/langlot/header.jpg
   icon: /assets/sdks/langlot/icon.png
