@@ -5,10 +5,6 @@
       {% include kankoda/licenses/feature-table-row  title="Languages"              columns="English,All,All"  url="/sdks/langlot/features#languages"             tooltip="Langlot supports predictions and autocorrections in 20+ languages." %}
     </div>
     <div class="glass">
-      {% include kankoda/licenses/feature-table-row  title="iOS"                    columns="✔,✔,✔"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on all major Apple platforms." %}
-      {% include kankoda/licenses/feature-table-row  title="Android"                columns="✔,✔,✔"         url="/sdks/langlot/features#platforms"             tooltip="Langlot is available on Android." %}
-    </div>
-    <div class="glass">
       {% include kankoda/licenses/feature-table-row  title="Autocomplete"           columns="✔,✔,✔"         url="/sdks/langlot/features#autocomplete"          tooltip="Langlot suggests words as the user types." %}
       {% include kankoda/licenses/feature-table-row  title="Autocorrect"            columns="✔,✔,✔"         url="/sdks/langlot/features#autocorrection"        tooltip="Langlot corrects misspelled words as the user types." %}
       {% include kankoda/licenses/feature-table-row  title="Next-Word Predictions"  columns="✔,✔,✔"         url="/sdks/langlot/features#next-word-prediction"  tooltip="Langlot predicts the next word before the user starts typing it." %}
