@@ -7,6 +7,17 @@ description: Kankoda builds software for all Apple platforms.
 ---
 
 <div class="hero glow">
+  {% comment %}
+  Floating product icons. Featured products come first, since they get the
+  most prominent slots, and are the only ones that are shown on phones. The
+  slots are defined in `_sass/site/site.scss`.
+  {% endcomment %}
+  {% assign featured_sdks = site.data.sdks | where: "featured", 1 %}
+  {% assign featured_apps = site.data.apps | where: "featured", 1 %}
+  {% assign other_sdks = site.data.sdks | where: "featured", 0 %}
+  {% assign other_apps = site.data.apps | where: "featured", 0 %}
+  {% assign products = featured_sdks | concat: featured_apps | concat: other_sdks | concat: other_apps %}
+  {% include sections/hero-icons items=products %}
   <div class="hero-content hero-glow">
     <img src="/assets/logo/logo.png" class="logo" />
     <h2>We build software for Apple platforms</h2>

@@ -2,6 +2,7 @@
   featured: 1
   eyebrow: Custom Keyboard
   icon: /assets/apps/keyboardkit/icon.png
+  icon-small: /assets/apps/keyboardkit/icon-small.png
   header: /assets/apps/keyboardkit/header.jpg
   split-image: /assets/apps/keyboardkit/iphone.png
   split-image-show: bottom
@@ -15,6 +16,7 @@
   featured: 1
   eyebrow: Language Tool
   icon: /assets/apps/kanalphabet/icon.png
+  icon-small: /assets/apps/kanalphabet/icon-small.png
   header: /assets/apps/kanalphabet/header.jpg
   split-image: /assets/apps/kanalphabet/iphone.png
   split-image-show: top
@@ -28,6 +30,7 @@
   featured: 1
   eyebrow: Digital Wallet
   icon: /assets/apps/wally/icon.png
+  icon-small: /assets/apps/wally/icon-small.png
   header: /assets/apps/wally/header.jpg
   split-image: /assets/apps/wally/iphone.png
   split-image-show: top
@@ -41,6 +44,7 @@
   featured: 0
   eyebrow: Utility
   icon: /assets/apps/emojipicker/icon.png
+  icon-small: /assets/apps/emojipicker/icon-small.png
   header: /assets/apps/emojipicker/header.jpg
   split-image: /assets/apps/emojipicker/iphone.png
   split-image-show: top
@@ -54,6 +58,7 @@
   featured: 0
   eyebrow: Video Streaming
   icon: /assets/apps/cineasterna/icon.png
+  icon-small: /assets/apps/cineasterna/icon-small.png
   header: /assets/apps/cineasterna/header.jpg
   split-image: /assets/apps/cineasterna/iphone.png
   split-image-show: top
@@ -67,6 +72,7 @@
   featured: 0
   eyebrow: Custom Keyboard
   icon: /assets/apps/otp/icon.png
+  icon-small: /assets/apps/otp/icon-small.png
   header: /assets/apps/otp/header.jpg
   split-image: /assets/apps/otp/iphone.png
   split-image-show: bottom
@@ -80,6 +86,7 @@
   featured: 0
   eyebrow: Children Games
   icon: /assets/apps/appamini/icon-abc.png
+  icon-small: /assets/apps/appamini/icon-small.png
   header: /assets/apps/appamini/header.jpg
   split-image: /assets/apps/appamini/iphone.png
   split-image-show: top
@@ -92,6 +99,7 @@
   featured: 0
   eyebrow: Restaurant Locator
   icon: /assets/apps/lunchr/icon.png
+  icon-small: /assets/apps/lunchr/icon-small.png
   header: /assets/apps/lunchr/header.jpg
   split-image: /assets/apps/lunchr/iphone.png
   split-image-show: top
@@ -105,6 +113,7 @@
   featured: 0
   eyebrow: Store Locator
   icon: /assets/apps/vinylsamlaren/icon.png
+  icon-small: /assets/apps/vinylsamlaren/icon-small.png
   header: /assets/apps/vinylsamlaren/header.jpg
   split-image: /assets/apps/vinylsamlaren/iphone.png
   split-image-show: bottom
