@@ -33,3 +33,18 @@
     max-width: none;
   }
 }
+
+// A product on the /press page.
+.press-product {
+  margin-top: 3rem;
+
+  .product-list-header + p {
+    margin-top: 1rem;
+  }
+}
+
+// Keep app icons rounded, since `plain` removes the corner radius and not all
+// icon files have transparent corners.
+.press-icons img.app-icon.plain {
+  border-radius: 26% !important;
+}

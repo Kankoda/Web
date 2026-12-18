@@ -1,0 +1,38 @@
+---
+permalink: /press
+layout: page-sidebar
+side-menu-source: content
+
+title: Press
+
+description: Press kits for Kankoda's apps and SDKs, with product descriptions, features, hi-res icons, and screenshots.
+
+instructions: >-
+  Lists every app and SDK with "press" front-matter, sorted by name, with one H2 per product
+  so the side menu lists all products. Keep each H2 on a single line with an id.
+---
+
+{%- assign products = site.apps | concat: site.sdks | where_exp: "doc", "doc.press" | sort_natural: "title" -%}
+
+<p>Here you find press kits for all our apps and SDKs. Each press kit has a product description, a list of features, hi-res icons, screenshots, and a zip file with everything you need to write about the product.</p>
+
+<p>For press inquiries, interviews, review access, or additional material, please contact us at <a href="{{ site.urls.email }}?subject=Press%20Inquiry">{{ site.email }}</a>.</p>
+
+{% for doc in products %}
+{%- if doc.collection == "apps" -%}
+  {%- assign product = site.data.apps | where: "name", doc.title | first -%}
+  {%- assign product_type = "App" -%}
+{%- else -%}
+  {%- assign product = site.data.sdks | where: "name", doc.title | first -%}
+  {%- assign product_type = "SDK" -%}
+{%- endif %}
+<div class="press-product">
+  {%- capture eyebrow %}{{ product_type }} &middot; {{ product.eyebrow }}{% endcapture %}
+  {% include kankoda/components/product-list-header icon=product.icon eyebrow=eyebrow title=product.name %}
+  <p>{{ product.text }}</p>
+  <p><a href="{{ doc.url | append: '/press' | relative_url }}">View press kit</a> &middot; <a href="{{ site.urls.press_kits }}/{{ doc.press.zip }}">Download zip</a> &middot; <a href="{{ product.url | relative_url }}">Visit website</a></p>
+</div>
+{% endfor %}
+
+<h2 id="contact">Contact</h2>
+<p>For press inquiries, interviews, review access, or additional material, please contact us at <a href="{{ site.urls.email }}?subject=Press%20Inquiry">{{ site.email }}</a>.</p>

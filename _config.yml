@@ -56,10 +56,10 @@ google-analytics:
 header:
   logo: /assets/logo/header.png
   pages:
-    - index.html
+    - pages/blog.md
     - pages/apps.html
     - pages/sdks.html
-    - pages/blog.md
+    - pages/press.html
 
 footer:
   sections:
@@ -77,15 +77,12 @@ footer:
     - title: Contact
       links:
         - Partners | /partners
-        - E-mail | mailto:info@kankoda.com
-        - Bluesky | https://bsky.app/profile/kankoda.bsky.social
-        - Mastodon | https://mastodon.social/@kankoda
-    - title: SDKs & Apps
+        - Press | /press
+        - Contact | /contact
+    - title: Products
       links:
-        - EmojiPicker | /apps/emojipicker
-        - KeyboardKit | https://keyboardkit.com
-        - OneTouchPaste | /apps/onetouchpaste
-        - Wally | https://wally.app
+        - SDKs | /sdks
+        - Apps | /apps
 
 collections_dir: collections
 

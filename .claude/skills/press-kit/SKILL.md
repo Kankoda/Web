@@ -21,6 +21,7 @@ All press data lives in a `press` front-matter value on the product page, so reg
 | Feature list | The product page's existing `features` (apps: list, SDKs: `features.items`) |
 | Generator | `scripts/press-kit` |
 | Page layout | `_layouts/press.html` (H2s are listed in the side menu) |
+| Press overview | `pages/press.html` (`/press`), lists every product with `press` data automatically |
 | Product page link | `_includes/kankoda/sections/press-kit`, shown by the app and SDK layouts when `press` exists |
 | Generated pages | `collections/_apps/<slug>-press.md`, `collections/_sdks/<slug>/press.md` |
 | Generated zips | `build/<press.zip>` (ignored by git) |
