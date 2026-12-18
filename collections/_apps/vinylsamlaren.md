@@ -21,4 +21,20 @@ features:
   - icon: lucide:disc-3
     title: Discogs
     text: Vinylsamlaren integrates with Discogs for up to date information.
+
+press:
+  zip: vinylsamlaren-press-kit.zip
+  about: |-
+    Vinylsamlaren lets you find record stores nearby, and lets you scan album bar codes with your camera to get instant release information when you need it.
+
+    Vinylsamlaren is built for Liquid Glass, and integrates with Discogs for up to date album & release information.
+  features-intro: >-
+    Vinylsamlaren is designed for record collectors who love digging through crates. Some of its most prominent features are:
+  features-outro: >-
+    Vinylsamlaren is available on the App Store for iPhone and iPad.
+  screenshots:
+    - /assets/apps/vinylsamlaren/screenshot-1.jpg
+    - /assets/apps/vinylsamlaren/screenshot-3.jpg
+    - /assets/apps/vinylsamlaren/screenshot-4.jpg
+    - /assets/apps/vinylsamlaren/screenshot-5.jpg
 ---

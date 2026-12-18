@@ -1,0 +1,10 @@
+{% comment %} Links to a product's press kit page. Shown for products with "press" front-matter. {% endcomment %}
+{% if page.press %}
+<section class="blue showcase">
+    <a name="press"></a>
+    <article class="wide wrapper">
+        <h2>Press Kit</h2>
+        <p>For press inquiries, please see the <a href="{{ page.url | append: '/press' | relative_url }}">{{ include.name }} press kit</a>.</p>
+    </article>
+</section>
+{% endif %}

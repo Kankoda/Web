@@ -36,6 +36,23 @@ features:
       title: Service Composition
       url: /sdks/licensekit/licenses
       text: Combine multiple services.
+
+press:
+  zip: licensekit-press-kit.zip
+  about: |-
+    LicenseKit is an SDK that lets you protect your software with commercial licenses on all major Apple platforms, as well as on Android.
+    
+    LicenseKit makes it easy to verify that people have the right to use your software, and lets you define the tiers and features of your license models, which can then be enforced by code.
+
+    LicenseKit can compile binary licenses into your software, validate remote licenses from 3rd party license APIs, integrate with payment platforms like Gumroad, and generate encrypted license files.
+
+    LicenseKit is now available on Android, with 1:1 feature parity with LicenseKit for Apple platforms. One single LicenseKit license gives you access to both platforms for a specific product.
+  features-intro: >-
+    LicenseKit can create and validate licenses in many different ways, with or without a network connection. Some of its most prominent features are:
+  features-outro: >-
+    LicenseKit for Apple is installed with the Swift Package Manager, and LicenseKit for Android is installed with Gradle. LicenseKit has commercial license tiers for individual developers as well as for larger organizations.
+  screenshots:
+    - /assets/sdks/licensekit/device-tilted.png
 ---
 
 {% assign tiers = site.data.tiers.licensekit %}

@@ -28,6 +28,19 @@ features:
       title: On-Device
       url: /sdks/langlot/features#languages
       text: Fully on-device, completely private.
+
+press:
+  zip: langlot-press-kit.zip
+  about: |-
+    Langlot is an on-device word prediction and autocorrection SDK for all major Apple platforms, as well as for Android. It suggests word completions, fixes typos, and predicts the next word, in 20+ languages.
+
+    Langlot 1.0 has just been released. It runs fully on-device, is fast and memory-conservative, works offline, and never sends typed text to a server. It's not based on an LLM model, but uses highly focused, deterministic data models that are downloaded on demand, or in advance if needed.
+    
+    Langlot is powered by a core engine from Langlot Research, a language technology company in Stockholm.
+  features-intro: >-
+    Langlot makes it easy to add world-class text input features to custom keyboards, text editors, and any app where people type. Some of its most prominent features are:
+  features-outro: >-
+    Langlot for Apple supports iOS, macOS, tvOS, watchOS, and visionOS, and is installed with the Swift Package Manager. Langlot for Android is installed with Gradle. Both SDKs have similar APIs, and a single license gives access to both platforms.
 ---
 
 {% assign tiers = site.data.tiers.langlot %}

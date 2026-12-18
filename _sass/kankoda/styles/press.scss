@@ -1,0 +1,35 @@
+.press-ctas + p {
+  margin-top: 1.5rem;
+}
+
+// A horizontally scrolling strip of screenshots with a shared height, so that
+// portrait and landscape screenshots can be mixed, and a partially visible
+// last screenshot hints that there are more.
+.press-screenshots {
+  --press-screenshot-height: 22rem;
+
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  scroll-snap-type: x proximity;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+  scrollbar-width: thin;
+
+  @media (max-width: 700px) {
+    --press-screenshot-height: 18rem;
+  }
+
+  a {
+    display: block;
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  img {
+    display: block;
+    height: var(--press-screenshot-height);
+    width: auto;
+    max-width: none;
+  }
+}

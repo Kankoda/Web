@@ -14,13 +14,28 @@ about: One Touch Paste is available on iPhone and iPad, and is built for iOS 26 
 features:
   - icon: lucide:clipboard
     title: System Clipboard Integration
-    text: One Touch Paste's keyboard lets you paste directly from the system clipboard.
+    text: One Touch Paste's keyboard lets you paste from the system clipboard.
   - icon: lucide:text-cursor-input
     title: Custom Clips
     text: One Touch Paste lets you create custom text clips, which you can organize with groups.
   - icon: lucide:cloud
     title: iCloud Sync
     text: One Touch Paste syncs custom clips over iCloud, to let you use them on all your devices.
+
+press:
+  zip: onetouchpaste-press-kit.zip
+  about: |-
+    One Touch Paste lets you create, manage, and sync text clips and snippets, and paste them into any app with the One Touch Paste keyboard.
+
+    One Touch Paste lets you organize your clips in groups, and syncs them across all your devices with your private iCloud account. The app was created together with SalesForza, an Italian SaaS company.
+  features-intro: >-
+    One Touch Paste is designed to place the text you use the most a tap away. Its most prominent features are:
+  features-outro: >-
+    One Touch Paste is available on the App Store for iPhone and iPad.
+  screenshots:
+    - /assets/apps/otp/screenshot-1.jpg
+    - /assets/apps/otp/screenshot-2.jpg
+    - /assets/apps/otp/screenshot-3.jpg
 ---
 
 ## Partnership

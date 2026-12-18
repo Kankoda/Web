@@ -24,6 +24,19 @@ features:
       title: Templates
       url: /sdks/onboardingkit/features
       text: OnboardingKit contains native screen templates.
+
+press:
+  zip: onboardingkit-press-kit.zip
+  about: |-
+    OnboardingKit is a Swift & SwiftUI SDK that lets you create flexible welcome and onboarding experiences on all major Apple platforms.
+
+    OnboardingKit has models, views, and native screen templates that make it easy to guide your users through flows that make sense, and get them up and running in no time.
+  features-intro: >-
+    OnboardingKit is designed to help you make a great first impression on your users. Some of its most prominent features are:
+  features-outro: >-
+    OnboardingKit is available on GitHub, where you find releases, an issue tracker, and documentation. It has commercial license tiers for individual developers as well as for larger organizations.
+  screenshots:
+    - /assets/sdks/onboardingkit/devices.jpg
 ---
 
 {% assign tiers = site.data.tiers.onboardingkit %}

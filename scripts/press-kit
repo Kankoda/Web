@@ -1,0 +1,250 @@
+#!/usr/bin/env ruby
+
+# Generates press kits for all apps and SDKs that have a "press" front-matter value.
+#
+# Usage: scripts/press-kit                 # all products with press data
+#        scripts/press-kit kanalphabet     # one or more products, by page file name
+#        scripts/press-kit --list          # list products and their press status
+#
+# For each product, the script:
+#
+#   1. Reads the product page (collections/_apps/<slug>.md or collections/_sdks/<slug>.md)
+#      and its entry in _data/apps.yml or _data/sdks.yml (matched by title == name).
+#   2. Creates the product's press page, if it's missing:
+#        collections/_apps/<slug>-press.md   -> /apps/<slug>/press
+#        collections/_sdks/<slug>/press.md   -> /sdks/<slug>/press
+#      The page uses the shared _layouts/press.html layout.
+#   3. Writes a zip file to build/<press.zip>, with this content:
+#        <Name> Press Kit/About.txt
+#        <Name> Press Kit/Icons/<icons>.png
+#        <Name> Press Kit/Screenshots/<screenshots>
+#
+# The build folder is ignored by git. Upload the zip files to the "press-kits" GitHub
+# release (see "press_kits" in _config.yml), which the press pages link to.
+#
+# The zip is reproducible: running the script again without changing any data or
+# assets produces a byte-identical zip.
+#
+# Press front-matter (see .claude/skills/press-kit/SKILL.md for details):
+#
+#   press:
+#     zip: <slug>-press-kit.zip   # File name in build/ and in the GitHub release
+#     about: |-
+#       One or more plain text paragraphs, separated by blank lines.
+#     features-intro: A paragraph before the feature list.
+#     features-outro: A paragraph after the feature list.
+#     icons:          # Optional, defaults to the product icon.
+#       - title: Default
+#         image: /assets/apps/<slug>/icon.png
+#     screenshots:    # Optional.
+#       - /assets/apps/<slug>/screenshot-1.jpg
+
+require "date"
+require "fileutils"
+require "tmpdir"
+require "yaml"
+
+ROOT = File.expand_path("..", __dir__)
+CONFIG = YAML.safe_load_file(File.join(ROOT, "_config.yml"))
+SITE_URL = CONFIG.fetch("url")
+EMAIL = CONFIG.fetch("email")
+FIXED_TIME = Time.utc(2026, 1, 1)
+BUILD_DIR = File.join(ROOT, "build")
+REQUIRED_KEYS = %w[zip about features-intro features-outro].freeze
+
+Product = Struct.new(:slug, :collection, :path, :front_matter, :data, keyword_init: true) do
+  def press = front_matter["press"]
+  def name = data["name"]
+  def url = "/#{collection}/#{slug}"
+  def press_url = "#{url}/press"
+  def app? = collection == "apps"
+
+  def features
+    value = front_matter["features"]
+    value.is_a?(Hash) ? Array(value["items"]) : Array(value)
+  end
+
+  def icons
+    press["icons"] || [{ "title" => "Default", "image" => data["icon"] }]
+  end
+
+  def screenshots = Array(press["screenshots"])
+
+  def press_page_path
+    if app?
+      File.join(ROOT, "collections/_apps/#{slug}-press.md")
+    else
+      File.join(ROOT, "collections/_sdks/#{slug}/press.md")
+    end
+  end
+end
+
+def fail!(message)
+  warn "error: #{message}"
+  exit 1
+end
+
+def front_matter(path)
+  match = File.read(path).match(/\A---\s*\n(.*?)\n---\s*(\n|\z)/m)
+  return {} unless match
+  YAML.safe_load(match[1], permitted_classes: [Date]) || {}
+end
+
+def asset_path(url)
+  File.join(ROOT, url.sub(%r{\A/}, ""))
+end
+
+def absolute_url(url)
+  url.to_s.start_with?("http") ? url : "#{SITE_URL}#{url}"
+end
+
+def load_products
+  %w[apps sdks].flat_map do |collection|
+    data = YAML.safe_load_file(File.join(ROOT, "_data/#{collection}.yml"))
+    Dir[File.join(ROOT, "collections/_#{collection}/*.md")].sort.filter_map do |path|
+      slug = File.basename(path, ".md")
+      next if slug.end_with?("-privacy", "-press")
+      matter = front_matter(path)
+      entry = data.find { |item| item["name"] == matter["title"] }
+      next unless entry
+      Product.new(slug:, collection:, path:, front_matter: matter, data: entry)
+    end
+  end
+end
+
+def validate(product)
+  rel = product.path.delete_prefix("#{ROOT}/")
+  press = product.press
+  fail!("#{rel}: 'press' must be a hash") unless press.is_a?(Hash)
+  missing = REQUIRED_KEYS.reject { |key| press[key].to_s.strip != "" }
+  fail!("#{rel}: press is missing #{missing.join(', ')}") if missing.any?
+  fail!("#{rel}: press.zip must be a file name, like #{product.slug}-press-kit.zip") unless press["zip"].to_s.match?(/\A[\w.-]+\.zip\z/)
+  fail!("#{rel}: product has no features") if product.features.empty?
+  files = product.icons.map { |icon| icon["image"] } + product.screenshots
+  files.each do |url|
+    fail!("#{rel}: missing asset #{url}") unless File.file?(asset_path(url.to_s))
+  end
+end
+
+def about_text(product)
+  press = product.press
+  data = product.data
+  lines = []
+  lines << product.name
+  lines << data["eyebrow"] if data["eyebrow"]
+  lines << ""
+  lines << press["about"].strip
+  lines << ""
+  lines << ""
+  lines << "FEATURES"
+  lines << ""
+  lines << press["features-intro"].strip
+  lines << ""
+  product.features.each { |feature| lines << "- #{feature['title']}: #{feature['text']}" }
+  lines << ""
+  lines << press["features-outro"].strip
+  lines << ""
+  lines << ""
+  lines << "LINKS"
+  lines << ""
+  lines << "Website: #{absolute_url(data['url'])}"
+  lines << "App Store: #{data['url_appstore']}" if data["url_appstore"]
+  lines << "GitHub: #{data['url_github']}" if data["url_github"]
+  lines << "Documentation: #{data['url_docs']}" if data["url_docs"]
+  lines << "Press Kit: #{absolute_url(product.press_url)}"
+  lines << ""
+  lines << ""
+  lines << "CONTACT"
+  lines << ""
+  lines << "For press inquiries, interviews, review access, or additional material, please contact us at #{EMAIL}."
+  lines << ""
+  lines << "#{CONFIG['copyright_owner']} - #{SITE_URL}"
+  lines.join("\n") + "\n"
+end
+
+def icon_file_name(icon)
+  title = icon["title"].to_s
+  suffix = title.empty? || title.casecmp?("default") ? "" : "-#{title.gsub(/[^A-Za-z0-9]+/, '-')}"
+  "Icon#{suffix}#{File.extname(icon['image'])}"
+end
+
+def write_zip(product)
+  zip_path = File.join(BUILD_DIR, product.press["zip"])
+  folder = "#{product.name} Press Kit"
+
+  Dir.mktmpdir do |tmp|
+    base = File.join(tmp, folder)
+    FileUtils.mkdir_p(base)
+    File.write(File.join(base, "About.txt"), about_text(product))
+
+    product.icons.each do |icon|
+      FileUtils.mkdir_p(File.join(base, "Icons"))
+      FileUtils.cp(asset_path(icon["image"]), File.join(base, "Icons", icon_file_name(icon)))
+    end
+
+    product.screenshots.each do |url|
+      FileUtils.mkdir_p(File.join(base, "Screenshots"))
+      FileUtils.cp(asset_path(url), File.join(base, "Screenshots", File.basename(url)))
+    end
+
+    files = Dir.glob("**/*", base: tmp).select { |file| File.file?(File.join(tmp, file)) }.sort
+    files.each { |file| File.utime(FIXED_TIME, FIXED_TIME, File.join(tmp, file)) }
+
+    FileUtils.mkdir_p(File.dirname(zip_path))
+    FileUtils.rm_f(zip_path)
+    ok = system({ "TZ" => "UTC" }, "zip", "-X", "-D", "-q", zip_path, *files, chdir: tmp)
+    fail!("zip failed for #{product.name}") unless ok
+  end
+
+  zip_path
+end
+
+def ensure_press_page(product)
+  path = product.press_page_path
+  return false if File.exist?(path)
+
+  matter = {
+    "title" => "#{product.name} Press Kit",
+    "layout" => "press",
+    "product" => product.url,
+  }
+  matter["permalink"] = product.press_url if product.app?
+  material = product.screenshots.empty? ? "icons" : "icons, screenshots,"
+  matter["description"] = "Press kit for #{product.name}, with #{material} and information about the #{product.app? ? 'app' : 'SDK'}."
+  matter["image"] = product.front_matter["image"] if product.front_matter["image"]
+  matter["back-link"] = { "title" => "Back to #{product.name}", "url" => product.url }
+
+  FileUtils.mkdir_p(File.dirname(path))
+  File.write(path, matter.to_yaml(line_width: -1) + "---\n")
+  true
+end
+
+products = load_products
+
+if ARGV.include?("--list")
+  products.each do |product|
+    status = product.press ? "press kit" : "no press data"
+    puts format("%-6s %-20s %s", product.collection, product.slug, status)
+  end
+  exit
+end
+
+selected = products.select(&:press)
+unless ARGV.empty?
+  unknown = ARGV - products.map(&:slug)
+  fail!("unknown product(s): #{unknown.join(', ')}") if unknown.any?
+  selected = products.select { |product| ARGV.include?(product.slug) }
+  missing = selected.reject(&:press).map(&:slug)
+  fail!("no press data for: #{missing.join(', ')}") if missing.any?
+end
+
+fail!("no products with press data") if selected.empty?
+
+selected.each { |product| validate(product) }
+selected.each do |product|
+  created = ensure_press_page(product)
+  zip = write_zip(product)
+  size = (File.size(zip) / 1024.0 / 1024.0).round(1)
+  puts "#{product.name}: #{zip.delete_prefix("#{ROOT}/")} (#{size} MB)"
+  puts "  created #{product.press_page_path.delete_prefix("#{ROOT}/")}" if created
+end

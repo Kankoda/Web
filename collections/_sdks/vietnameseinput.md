@@ -26,6 +26,17 @@ features:
       title: Simulations
       url: /sdks/vietnameseinput/features
       text: Simulate text input to build visualizations and educational experiences.
+
+press:
+  zip: vietnameseinput-press-kit.zip
+  about: |-
+    Vietnamese Input is a Swift SDK that lets you add Vietnamese text input support to apps and SDKs on all major Apple platforms, with support for the TELEX, VNI, and VIQR input methods.
+
+    The latest version adds support for Unicode combination marks and multi-syllable replacements, which lets the input engine apply tones to full words. This gives a much smoother typing experience, with richer and more fluent diacritic replacements.
+  features-intro: >-
+    Vietnamese Input makes it easy to support Vietnamese in text fields, keyboards, and educational apps. Some of its most prominent features are:
+  features-outro: >-
+    Vietnamese Input supports iOS, macOS, tvOS, watchOS, and visionOS, and is available on GitHub, where you find releases, an issue tracker, and documentation.
 ---
 
 {% assign tiers = site.data.tiers.vietnameseinput %}

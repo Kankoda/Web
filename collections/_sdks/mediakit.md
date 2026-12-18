@@ -36,6 +36,19 @@ features:
       title: Video Utilities
       url: /sdks/mediakit/features
       text: Video splash screens, synced progress, and Chromecast support.
+
+press:
+  zip: mediakit-press-kit.zip
+  about: |-
+    MediaKit is a Swift & SwiftUI SDK that lets you create streaming media apps for all major Apple platforms.
+
+    MediaKit has a rich set of models, views, and utilities, to get you up and running in no time. Build content-rich apps with lists, grids, shelves, lazy loading, a full video player, and powerful media tools.
+  features-intro: >-
+    MediaKit takes care of the building blocks that every streaming media app needs, so that you can focus on your content. Some of its most prominent features are:
+  features-outro: >-
+    MediaKit is available on GitHub, where you find releases, an issue tracker, and documentation. It has commercial license tiers for individual developers as well as for larger organizations.
+  screenshots:
+    - /assets/sdks/mediakit/device-tilted.png
 ---
 
 {% assign tiers = site.data.tiers.mediakit %}

@@ -1,13 +1,17 @@
 ---
 layout: plain
 
-instructions: To customize the side menu, add a "sidebar-menu" value to the front-matter with an optional "title". Set "data" to the name of a _data file to also list its items (by title or name) in the menu.
+instructions: To customize the side menu, add a "sidebar-menu" value to the front-matter with an optional "title". Set "data" to the name of a _data file to also list its items (by title or name) in the menu. A child layout can set "side-menu-source" to "content" in its front-matter, to also list H2s that the layout itself renders.
 ---
 
 {% assign menu = page.sidebar-menu %}
 {% assign menu_title = menu.title | default: "On This Page" %}
 {% assign back_link = page["back-link"] %}
-{% assign page_content_lines = page.content | newline_to_br | split: '<br />' %}
+{% assign menu_source = page.content %}
+{% if layout.side-menu-source == "content" %}
+  {% assign menu_source = content %}
+{% endif %}
+{% assign page_content_lines = menu_source | newline_to_br | split: '<br />' %}
 
 <section class="side-menu-layout">
   <div class="wrapper wide">
