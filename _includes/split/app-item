@@ -1,0 +1,9 @@
+{% comment %}
+  An app split item, with the app's icon before its title. Use this instead of
+  `kankoda/split/split-item` wherever an app is listed, so that all app lists
+  look the same.
+
+  Parameters:
+  - app: The app to show, from `site.data.apps`.
+{% endcomment %}
+{% include kankoda/split/split-item item=include.app show-icon=true %}

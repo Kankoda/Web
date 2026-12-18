@@ -25,7 +25,7 @@ description: Kankoda builds SDKs for all major Apple platforms, using technologi
     <p>Here are some of our commercial SDKs.</p>
     <hr />
     {% for item in site.data.sdks %}
-      {% include kankoda/split/split-item item=item show-platforms=true %}
+      {% include split/sdk-item sdk=item %}
     {% endfor %}
   </article>
 </section>
