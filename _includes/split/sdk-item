@@ -1,9 +1,10 @@
 {% comment %}
-  An SDK split item, with the SDK's platform badges under its text. Use this
+  An SDK split item, with the SDK's platform badges under its text. The SDK's
+  icon is the image, which moves to the title when the split is stacked. Use this
   instead of `kankoda/split/split-item` wherever an SDK is listed, so that all
   SDK lists look the same.
 
   Parameters:
   - sdk: The SDK to show, from `site.data.sdks`.
 {% endcomment %}
-{% include kankoda/split/split-item item=include.sdk show-platforms=true %}
+{% include kankoda/split/split-item item=include.sdk show-platforms=true icon-when-stacked=true %}
