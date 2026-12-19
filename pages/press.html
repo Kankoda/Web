@@ -9,7 +9,8 @@ description: Press kits for Kankoda's apps and SDKs, with product descriptions, 
 
 instructions: >-
   Lists every app and SDK with "press" front-matter, sorted by name, with one H2 per product
-  so the side menu lists all products. Keep each H2 on a single line with an id.
+  so the side menu lists all products. Products that share a name, like the KeyboardKit app
+  and SDK, add their type to the title. Keep each H2 on a single line with an id.
 ---
 
 {%- assign products = site.apps | concat: site.sdks | where_exp: "doc", "doc.press" | sort_natural: "title" -%}
@@ -26,9 +27,15 @@ instructions: >-
   {%- assign product = site.data.sdks | where: "name", doc.title | first -%}
   {%- assign product_type = "SDK" -%}
 {%- endif %}
+{%- assign same_name = products | where: "title", doc.title | size -%}
+{%- if same_name > 1 -%}
+  {%- assign product_title = product.name | append: " " | append: product_type -%}
+{%- else -%}
+  {%- assign product_title = product.name -%}
+{%- endif %}
 <div class="press-product">
   {%- capture eyebrow %}{{ product_type }} &middot; {{ product.eyebrow }}{% endcapture %}
-  {% include kankoda/components/product-list-header icon=product.icon eyebrow=eyebrow title=product.name %}
+  {% include kankoda/components/product-list-header icon=product.icon eyebrow=eyebrow title=product_title %}
   <p>{{ product.text }}</p>
   <p><a href="{{ doc.url | append: '/press' | relative_url }}">View press kit</a> &middot; <a href="{{ doc.press.zip }}">Download zip</a> &middot; <a href="{{ product.url | relative_url }}">Visit website</a></p>
 </div>

@@ -52,6 +52,8 @@ press:
 Writing rules:
 
 - `press.zip` is the full download URL. The generator only replaces its file name, so to move a product to another release, change the release part of the URL and regenerate. For a new product, set it to a URL in the release to use, with any zip file name, like `https://github.com/Kankoda/Web/releases/download/press-material/<slug>-presskit.zip`.
+- Products with their own website, like KeyboardKit and Wally, still have a product page here. It keeps `redirect_to` to the external site, and only holds `features` and `press`, so the `/press` subpage works like for other products. `_data` keeps linking to the external site.
+- When an app and an SDK share a slug, like KeyboardKit, the generator adds the type to the name and file name, e.g. `keyboardkit-app-presskit-<yymmdd>.zip` and "KeyboardKit SDK Press Kit". `/press` does the same for its headings.
 - Use plain text only. The same text goes into `About.txt`, so don't use Markdown links or formatting.
 - Always use `|-` for `about` and `>-` for the feature texts, since texts that end with `:` break plain YAML values.
 - Use the `about` text to highlight new features. Look at recent posts in `collections/_posts` for the product, and only mention things that have shipped.

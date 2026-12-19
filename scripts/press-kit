@@ -59,9 +59,15 @@ DATE_SUFFIX = Date.today.strftime("%y%m%d")
 REQUIRED_KEYS = %w[zip about features-intro features-outro].freeze
 ZIP_URL_PATTERN = %r{\Ahttps://\S+/[\w.-]+\.zip\z}
 
-Product = Struct.new(:slug, :collection, :path, :front_matter, :data, keyword_init: true) do
+Product = Struct.new(:slug, :collection, :path, :front_matter, :data, :shared_slug, keyword_init: true) do
   def press = front_matter["press"]
   def name = data["name"]
+  def type_name = app? ? "App" : "SDK"
+
+  # Products with the same slug in both collections, like the KeyboardKit app and SDK,
+  # add their type to their name and file name, to keep them apart.
+  def full_name = shared_slug ? "#{name} #{type_name}" : name
+  def file_slug = shared_slug ? "#{slug}-#{type_name.downcase}" : slug
   def url = "/#{collection}/#{slug}"
   def press_url = "#{url}/press"
   def app? = collection == "apps"
@@ -77,7 +83,7 @@ Product = Struct.new(:slug, :collection, :path, :front_matter, :data, keyword_in
 
   def screenshots = Array(press["screenshots"])
 
-  def zip_name = "#{slug}-presskit-#{DATE_SUFFIX}.zip"
+  def zip_name = "#{file_slug}-presskit-#{DATE_SUFFIX}.zip"
 
   # The release URL from the current press.zip value.
   def release_url = File.dirname(press["zip"])
@@ -113,7 +119,7 @@ def absolute_url(url)
 end
 
 def load_products
-  %w[apps sdks].flat_map do |collection|
+  products = %w[apps sdks].flat_map do |collection|
     data = YAML.safe_load_file(File.join(ROOT, "_data/#{collection}.yml"))
     Dir[File.join(ROOT, "collections/_#{collection}/*.md")].sort.filter_map do |path|
       slug = File.basename(path, ".md")
@@ -124,6 +130,7 @@ def load_products
       Product.new(slug:, collection:, path:, front_matter: matter, data: entry)
     end
   end
+  products.each { |product| product.shared_slug = products.count { |other| other.slug == product.slug } > 1 }
 end
 
 def validate(product)
@@ -132,7 +139,7 @@ def validate(product)
   fail!("#{rel}: 'press' must be a hash") unless press.is_a?(Hash)
   missing = REQUIRED_KEYS.reject { |key| press[key].to_s.strip != "" }
   fail!("#{rel}: press is missing #{missing.join(', ')}") if missing.any?
-  fail!("#{rel}: press.zip must be a zip download URL, like https://github.com/<owner>/<repo>/releases/download/<tag>/#{product.slug}-presskit.zip") unless press["zip"].to_s.match?(ZIP_URL_PATTERN)
+  fail!("#{rel}: press.zip must be a zip download URL, like https://github.com/<owner>/<repo>/releases/download/<tag>/#{product.file_slug}-presskit.zip") unless press["zip"].to_s.match?(ZIP_URL_PATTERN)
   fail!("#{rel}: product has no features") if product.features.empty?
   files = product.icons.map { |icon| icon["image"] } + product.screenshots
   files.each do |url|
@@ -144,7 +151,7 @@ def about_text(product)
   press = product.press
   data = product.data
   lines = []
-  lines << product.name
+  lines << product.full_name
   lines << data["eyebrow"] if data["eyebrow"]
   lines << ""
   lines << press["about"].strip
@@ -184,7 +191,7 @@ end
 
 def write_zip(product)
   zip_path = File.join(BUILD_DIR, product.zip_name)
-  folder = "#{product.name} Press Kit"
+  folder = "#{product.full_name} Press Kit"
 
   Dir.mktmpdir do |tmp|
     base = File.join(tmp, folder)
@@ -205,7 +212,7 @@ def write_zip(product)
     files.each { |file| File.utime(FIXED_TIME, FIXED_TIME, File.join(tmp, file)) }
 
     FileUtils.mkdir_p(File.dirname(zip_path))
-    FileUtils.rm_f(Dir[File.join(BUILD_DIR, "#{product.slug}-presskit-*.zip")])
+    FileUtils.rm_f(Dir[File.join(BUILD_DIR, "#{product.file_slug}-presskit-*.zip")])
     ok = system({ "TZ" => "UTC" }, "zip", "-X", "-D", "-q", zip_path, *files, chdir: tmp)
     fail!("zip failed for #{product.name}") unless ok
   end
@@ -240,7 +247,7 @@ def ensure_press_page(product)
   return false if File.exist?(path)
 
   matter = {
-    "title" => "#{product.name} Press Kit",
+    "title" => "#{product.full_name} Press Kit",
     "layout" => "press",
     "product" => product.url,
   }
@@ -282,7 +289,7 @@ selected.each do |product|
   zip = write_zip(product)
   update_zip_url(product)
   size = (File.size(zip) / 1024.0 / 1024.0).round(1)
-  puts "#{product.name}: #{zip.delete_prefix("#{ROOT}/")} (#{size} MB)"
+  puts "#{product.full_name}: #{zip.delete_prefix("#{ROOT}/")} (#{size} MB)"
   puts "  upload to #{product.release_url}"
   puts "  created #{product.press_page_path.delete_prefix("#{ROOT}/")}" if created
 end
