@@ -30,7 +30,7 @@ instructions: >-
   {%- capture eyebrow %}{{ product_type }} &middot; {{ product.eyebrow }}{% endcapture %}
   {% include kankoda/components/product-list-header icon=product.icon eyebrow=eyebrow title=product.name %}
   <p>{{ product.text }}</p>
-  <p><a href="{{ doc.url | append: '/press' | relative_url }}">View press kit</a> &middot; <a href="{{ site.urls.press_kits }}/{{ doc.press.zip }}">Download zip</a> &middot; <a href="{{ product.url | relative_url }}">Visit website</a></p>
+  <p><a href="{{ doc.url | append: '/press' | relative_url }}">View press kit</a> &middot; <a href="{{ doc.press.zip }}">Download zip</a> &middot; <a href="{{ product.url | relative_url }}">Visit website</a></p>
 </div>
 {% endfor %}
 

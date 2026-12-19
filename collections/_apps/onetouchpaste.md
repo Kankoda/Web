@@ -23,7 +23,7 @@ features:
     text: One Touch Paste syncs custom clips over iCloud, to let you use them on all your devices.
 
 press:
-  zip: onetouchpaste-press-kit.zip
+  zip: https://github.com/Kankoda/Web/releases/download/press-material/onetouchpaste-presskit-261219.zip
   about: |-
     One Touch Paste lets you create, manage, and sync text clips and snippets, and paste them into any app with the One Touch Paste keyboard.
 

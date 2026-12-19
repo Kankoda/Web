@@ -38,7 +38,7 @@ features:
       text: Combine multiple services.
 
 press:
-  zip: licensekit-press-kit.zip
+  zip: https://github.com/Kankoda/Web/releases/download/press-material/licensekit-presskit-261219.zip
   about: |-
     LicenseKit is an SDK that lets you protect your software with commercial licenses on all major Apple platforms, as well as on Android.
     

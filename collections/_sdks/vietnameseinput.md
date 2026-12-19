@@ -28,7 +28,7 @@ features:
       text: Simulate text input to build visualizations and educational experiences.
 
 press:
-  zip: vietnameseinput-press-kit.zip
+  zip: https://github.com/Kankoda/Web/releases/download/press-material/vietnameseinput-presskit-261219.zip
   about: |-
     Vietnamese Input is a Swift SDK that lets you add Vietnamese text input support to apps and SDKs on all major Apple platforms, with support for the TELEX, VNI, and VIQR input methods.
 

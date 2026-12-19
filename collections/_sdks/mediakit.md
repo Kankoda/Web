@@ -38,7 +38,7 @@ features:
       text: Video splash screens, synced progress, and Chromecast support.
 
 press:
-  zip: mediakit-press-kit.zip
+  zip: https://github.com/Kankoda/Web/releases/download/press-material/mediakit-presskit-261219.zip
   about: |-
     MediaKit is a Swift & SwiftUI SDK that lets you create streaming media apps for all major Apple platforms.
 

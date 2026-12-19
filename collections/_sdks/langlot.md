@@ -30,7 +30,7 @@ features:
       text: Fully on-device, completely private.
 
 press:
-  zip: langlot-press-kit.zip
+  zip: https://github.com/Kankoda/Web/releases/download/press-material/langlot-presskit-261219.zip
   about: |-
     Langlot is an on-device word prediction and autocorrection SDK for all major Apple platforms, as well as for Android. It suggests word completions, fixes typos, and predicts the next word, in 20+ languages.
 

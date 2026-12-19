@@ -23,7 +23,7 @@ features:
     text: Emoji Picker syncs custom categories over iCloud, to let you use them on all your devices.
 
 press:
-  zip: emojipicker-press-kit.zip
+  zip: https://github.com/Kankoda/Web/releases/download/press-material/emojipicker-presskit-261219.zip
   about: |-
     Emoji Picker lets you pick emojis from more places on your iPhone, iPad, and Mac, like the macOS menu bar, and lets you create custom emoji categories for the emojis that you use the most.
 

@@ -14,21 +14,26 @@
 #        collections/_apps/<slug>-press.md   -> /apps/<slug>/press
 #        collections/_sdks/<slug>/press.md   -> /sdks/<slug>/press
 #      The page uses the shared _layouts/press.html layout.
-#   3. Writes a zip file to build/<press.zip>, with this content:
+#   3. Writes a zip file to build/<slug>-presskit-<yymmdd>.zip, with this content:
 #        <Name> Press Kit/About.txt
 #        <Name> Press Kit/Icons/<icons>.png
 #        <Name> Press Kit/Screenshots/<screenshots>
+#      Older zips for the product are removed from build/.
+#   4. Sets press.zip on the product page to the full download URL of the new zip. The
+#      script keeps the release from the current URL and only replaces the file name, so
+#      each product can use its own release. For a new product, set press.zip to a URL in
+#      the release to use, with any zip file name.
 #
-# The build folder is ignored by git. Upload the zip files to the "press-kits" GitHub
-# release (see "press_kits" in _config.yml), which the press pages link to.
+# The build folder is ignored by git. Upload each zip to the GitHub release in its
+# product's press.zip URL, which the press pages link to.
 #
 # The zip is reproducible: running the script again without changing any data or
-# assets produces a byte-identical zip.
+# assets produces a byte-identical zip (only the date in the file name changes).
 #
 # Press front-matter (see .claude/skills/press-kit/SKILL.md for details):
 #
 #   press:
-#     zip: <slug>-press-kit.zip   # File name in build/ and in the GitHub release
+#     zip: https://github.com/<owner>/<repo>/releases/download/<tag>/<slug>-presskit-<yymmdd>.zip
 #     about: |-
 #       One or more plain text paragraphs, separated by blank lines.
 #     features-intro: A paragraph before the feature list.
@@ -50,7 +55,9 @@ SITE_URL = CONFIG.fetch("url")
 EMAIL = CONFIG.fetch("email")
 FIXED_TIME = Time.utc(2026, 1, 1)
 BUILD_DIR = File.join(ROOT, "build")
+DATE_SUFFIX = Date.today.strftime("%y%m%d")
 REQUIRED_KEYS = %w[zip about features-intro features-outro].freeze
+ZIP_URL_PATTERN = %r{\Ahttps://\S+/[\w.-]+\.zip\z}
 
 Product = Struct.new(:slug, :collection, :path, :front_matter, :data, keyword_init: true) do
   def press = front_matter["press"]
@@ -69,6 +76,13 @@ Product = Struct.new(:slug, :collection, :path, :front_matter, :data, keyword_in
   end
 
   def screenshots = Array(press["screenshots"])
+
+  def zip_name = "#{slug}-presskit-#{DATE_SUFFIX}.zip"
+
+  # The release URL from the current press.zip value.
+  def release_url = File.dirname(press["zip"])
+
+  def zip_url = "#{release_url}/#{zip_name}"
 
   def press_page_path
     if app?
@@ -118,7 +132,7 @@ def validate(product)
   fail!("#{rel}: 'press' must be a hash") unless press.is_a?(Hash)
   missing = REQUIRED_KEYS.reject { |key| press[key].to_s.strip != "" }
   fail!("#{rel}: press is missing #{missing.join(', ')}") if missing.any?
-  fail!("#{rel}: press.zip must be a file name, like #{product.slug}-press-kit.zip") unless press["zip"].to_s.match?(/\A[\w.-]+\.zip\z/)
+  fail!("#{rel}: press.zip must be a zip download URL, like https://github.com/<owner>/<repo>/releases/download/<tag>/#{product.slug}-presskit.zip") unless press["zip"].to_s.match?(ZIP_URL_PATTERN)
   fail!("#{rel}: product has no features") if product.features.empty?
   files = product.icons.map { |icon| icon["image"] } + product.screenshots
   files.each do |url|
@@ -169,7 +183,7 @@ def icon_file_name(icon)
 end
 
 def write_zip(product)
-  zip_path = File.join(BUILD_DIR, product.press["zip"])
+  zip_path = File.join(BUILD_DIR, product.zip_name)
   folder = "#{product.name} Press Kit"
 
   Dir.mktmpdir do |tmp|
@@ -191,12 +205,34 @@ def write_zip(product)
     files.each { |file| File.utime(FIXED_TIME, FIXED_TIME, File.join(tmp, file)) }
 
     FileUtils.mkdir_p(File.dirname(zip_path))
-    FileUtils.rm_f(zip_path)
+    FileUtils.rm_f(Dir[File.join(BUILD_DIR, "#{product.slug}-presskit-*.zip")])
     ok = system({ "TZ" => "UTC" }, "zip", "-X", "-D", "-q", zip_path, *files, chdir: tmp)
     fail!("zip failed for #{product.name}") unless ok
   end
 
   zip_path
+end
+
+# Sets press.zip in the product page front matter to the zip URL, without touching anything else.
+def update_zip_url(product)
+  text = File.read(product.path)
+  lines = text.lines
+  press_index = lines.index { |line| line.match?(/\Apress:\s*\z/) }
+  fail!("#{product.path.delete_prefix("#{ROOT}/")}: can't find the press value") unless press_index
+
+  zip_url = product.zip_url
+  zip_line = "  zip: #{zip_url}\n"
+  block_end = (press_index + 1...lines.size).find { |i| !lines[i].match?(/\A(\s|\z)/) } || lines.size
+  zip_index = (press_index + 1...block_end).find { |i| lines[i].match?(/\A  zip:/) }
+  if zip_index
+    lines[zip_index] = zip_line
+  else
+    lines.insert(press_index + 1, zip_line)
+  end
+
+  updated = lines.join
+  File.write(product.path, updated) unless updated == text
+  product.press["zip"] = zip_url
 end
 
 def ensure_press_page(product)
@@ -244,7 +280,9 @@ selected.each { |product| validate(product) }
 selected.each do |product|
   created = ensure_press_page(product)
   zip = write_zip(product)
+  update_zip_url(product)
   size = (File.size(zip) / 1024.0 / 1024.0).round(1)
   puts "#{product.name}: #{zip.delete_prefix("#{ROOT}/")} (#{size} MB)"
+  puts "  upload to #{product.release_url}"
   puts "  created #{product.press_page_path.delete_prefix("#{ROOT}/")}" if created
 end

@@ -26,7 +26,7 @@ features:
       text: OnboardingKit contains native screen templates.
 
 press:
-  zip: onboardingkit-press-kit.zip
+  zip: https://github.com/Kankoda/Web/releases/download/press-material/onboardingkit-presskit-261219.zip
   about: |-
     OnboardingKit is a Swift & SwiftUI SDK that lets you create flexible welcome and onboarding experiences on all major Apple platforms.
 

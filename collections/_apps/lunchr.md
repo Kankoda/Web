@@ -27,7 +27,7 @@ features:
     text: Lunchr integrates with Yelp for up to date information.
 
 press:
-  zip: lunchr-press-kit.zip
+  zip: https://github.com/Kankoda/Web/releases/download/press-material/lunchr-presskit-261219.zip
   about: |-
     Lunchr makes it easy to find your next favorite restaurant nearby. Just open the app to get the best places to grab lunch, dinner, or a snack, based on your current location.
 

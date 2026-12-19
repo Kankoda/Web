@@ -23,7 +23,7 @@ features:
     text: Vinylsamlaren integrates with Discogs for up to date information.
 
 press:
-  zip: vinylsamlaren-press-kit.zip
+  zip: https://github.com/Kankoda/Web/releases/download/press-material/vinylsamlaren-presskit-261219.zip
   about: |-
     Vinylsamlaren lets you find record stores nearby, and lets you scan album bar codes with your camera to get instant release information when you need it.
 
