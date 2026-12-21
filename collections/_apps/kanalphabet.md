@@ -47,7 +47,7 @@ devices:
     split-image-show-ratio: 50
 
 press:
-  zip: https://github.com/Kankoda/Web/releases/download/press-material/kanalphabet-presskit-261219.zip
+  zip: https://github.com/Kankoda/Web/releases/download/press-material/kanalphabet-presskit-261221.zip
   about: |-
     Kanalphabet is an alphabet learner for iPhone, iPad, and Mac, that helps you learn new alphabets like Hiragana, Katakana, Greek, and Cyrillic, while reading in your own language.
 
